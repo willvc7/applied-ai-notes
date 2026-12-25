@@ -1,0 +1,68 @@
+---
+import Unit from '../../../layouts/Unit.astro'
+import { findCourse, paths, units } from '../../../lib/notes.js'
+import { loadQuiz } from '../../../lib/quiz.js'
+
+export const getStaticPaths = () => paths('note', (u) => u.quiz)
+
+const { note } = Astro.params
+const course = findCourse(Astro.params.course)
+const questions = loadQuiz(course, units(course).find((u) => u.number === note).quiz)
+---
+<Unit course={course} number={note} tab="quiz">
+  <button slot="action" type="button" id="all">全部對答案</button>
+      <ol class="quiz">
+        {questions.map((question, q) => {
+          let blank = 0
+          return (
+            <li>
+              <p class="sentence">
+                {question.sentence.map((t) => {
+                  if (t.type === 'text') return t.text
+                  if (t.type === 'code') return <code>{t.text}</code>
+                  if (t.type === 'math') return <Fragment set:html={t.html} />
+                  blank++
+                  return <span class="blank"><input type="text" autocomplete="off" aria-label={`第 ${q + 1} 題第 ${blank} 格`} /><span class="answer" hidden>{t.answer}</span></span>
+                })}
+              </p>
+              {question.points.map((point) => (
+                <p class="point" hidden>
+                  {point.extra && <span class="tag">延伸</span>}
+                  {point.content.map((t) =>
+                    t.type === 'math' ? <Fragment set:html={t.html} /> : t.type === 'code' ? <code>{t.text}</code> : t.text
+                  )}
+                </p>
+              ))}
+            </li>
+          )
+        })}
+      </ol>
+</Unit>
+
+<script>
+  const blanks = [...document.querySelectorAll<HTMLElement>('.blank')]
+  const inputs = blanks.map((blank) => blank.querySelector('input')!)
+  const points = document.querySelectorAll<HTMLElement>('.point')
+  const all = document.querySelector<HTMLButtonElement>('#all')!
+  let open = false
+
+  all.addEventListener('click', () => {
+    open = !open
+    all.textContent = open ? '收起答案' : '全部對答案'
+    all.classList.toggle('quiet', open)
+    points.forEach((point) => (point.hidden = !open))
+    blanks.forEach((blank, i) => {
+      blank.querySelector<HTMLElement>('.answer')!.hidden = !open
+      inputs[i].readOnly = open
+      // 沒填的格子直接換成答案；有填的保留，方便自己對照
+      inputs[i].hidden = open && !inputs[i].value.trim()
+    })
+  })
+
+  // Enter 跳到下一格；選字中的 Enter 不算
+  inputs.forEach((input, i) => {
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) (inputs[i + 1] ?? all).focus()
+    })
+  })
+</script>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro'
+import { COURSES, SITE } from '../data/courses.js'
+import { courseHome, units } from '../lib/notes.js'
+
+const count = (course, tab) => units(course).filter((u) => u[tab] && !u.guide && !u.practice).length
+---
+<Base title={SITE} heading={SITE} description="AI 相關課程的筆記：觀念、實作與測驗">
+  <div class="home-top">
+    <button type="button" class="home-search search-open" aria-haspopup="dialog">搜尋筆記和程式碼<kbd>Ctrl K</kbd></button>
+    <p class="home-links"><a id="resume" hidden></a></p>
+  </div>
+  <section class="home-group">
+    <h2>課程</h2>
+    {COURSES.map((course) => (
+      <a class="course" href={courseHome(course)}>
+        <strong>{course.title}</strong>
+        <span>{course.description}</span>
+        <small>{[['concept', '觀念'], ['code', '實作'], ['quiz', '測驗']].filter(([t]) => count(course, t)).map(([t, name]) => `${name} ${count(course, t)} 篇`).join('、')}</small>
+      </a>
+    ))}
+  </section>
+  <footer class="home-group"><a href="https://github.com/willvc7" target="_blank" rel="noopener">github.com/willvc7</a></footer>
+</Base>
+<script>
+  import '../scripts/resume.js'
+</script>

@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro'
+import { COURSES } from '../../data/courses.js'
+import { findCourse, guides, navigation, weekSummaries } from '../../lib/notes.js'
+
+export const getStaticPaths = () => COURSES.map((c) => ({ params: { course: c.id } }))
+
+const course = findCourse(Astro.params.course)
+const summaries = weekSummaries(course)
+---
+<Base course={course} title={course.title} heading={course.title} description={course.description}>
+  <div class="home-top">
+    <button type="button" class="home-search search-open" aria-haspopup="dialog">搜尋筆記和程式碼<kbd>Ctrl K</kbd></button>
+    <p class="home-links">
+      <a id="resume" data-course={course.id} hidden></a>
+      {guides(course).map((g) => <a href={g.href}>{g.title}</a>)}
+    </p>
+  </div>
+  {navigation(course).map((group) => (
+    <section class="home-group">
+      <h2>{group.label}</h2>
+      {group.weeks.map((w) => (
+        <div class="home-week">
+          <h3><span>第 {w.week} 週</span>{w.title}</h3>
+          <div>
+            <ul>
+              {w.notes.map((n) => (
+                <li>
+                  <a class="home-note" href={n.href}>{n.practice && <span class="kind">練習</span>}{n.title}</a>
+                  {n.tabs.length > 0 && <span class="home-tabs">{n.tabs.map((t) => <a href={t.href} aria-label={`${n.title} ${t.name}`}>{t.name}</a>)}</span>}
+                </li>
+              ))}
+            </ul>
+            {summaries.get(w.week) && (
+              <details class="home-summary">
+                <summary>章節摘要</summary>
+                <div class="note" set:html={summaries.get(w.week)} />
+              </details>
+            )}
+          </div>
+        </div>
+      ))}
+    </section>
+  ))}
+</Base>
+<script>
+  import '../../scripts/resume.js'
+</script>

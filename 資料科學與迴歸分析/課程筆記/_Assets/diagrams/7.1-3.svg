@@ -1,0 +1,73 @@
+<svg width="780" height="330" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="Arial, &#39;Noto Sans TC&#39;, sans-serif">
+  <defs>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <style>
+      .title { font-size: 16px; font-weight: bold; fill: #0f172a; }
+      .box-title { font-size: 13px; font-weight: bold; fill: #1e293b; }
+      .label { font-size: 12px; fill: #334155; }
+      .val-txt { font-size: 12px; font-weight: bold; fill: #0f766e; }
+      .final-txt { font-size: 13px; font-weight: bold; fill: #065f46; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="780" height="330" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="24" y="32" class="title">Ensemble for Regression（回歸集成：連續數值平均 / 加權平均）</text>
+
+  
+  <rect x="24" y="125" width="100" height="70" rx="8" fill="#e2e8f0" stroke="#94a3b8" />
+  <text x="74" y="155" text-anchor="middle" class="box-title">輸入樣本 x</text>
+  <text x="74" y="175" text-anchor="middle" class="label">特徵向量</text>
+
+  
+  <rect x="170" y="58" width="135" height="54" rx="8" fill="#ffffff" stroke="#64748b" />
+  <text x="237" y="81" text-anchor="middle" class="box-title">模型 1 (Ridge)</text>
+  <text x="237" y="99" text-anchor="middle" class="label">連續數值預測</text>
+
+  <rect x="170" y="133" width="135" height="54" rx="8" fill="#ffffff" stroke="#64748b" />
+  <text x="237" y="156" text-anchor="middle" class="box-title">模型 2 (GBR)</text>
+  <text x="237" y="174" text-anchor="middle" class="label">連續數值預測</text>
+
+  <rect x="170" y="208" width="135" height="54" rx="8" fill="#ffffff" stroke="#64748b" />
+  <text x="237" y="231" text-anchor="middle" class="box-title">模型 3 (SVR)</text>
+  <text x="237" y="249" text-anchor="middle" class="label">連續數值預測</text>
+
+  
+  <rect x="348" y="65" width="118" height="40" rx="8" fill="#f0fdfa" stroke="#2dd4bf" />
+  <text x="407" y="90" text-anchor="middle" class="val-txt">ŷ₁ = 102.0</text>
+
+  <rect x="348" y="140" width="118" height="40" rx="8" fill="#f0fdfa" stroke="#2dd4bf" />
+  <text x="407" y="165" text-anchor="middle" class="val-txt">ŷ₂ = 98.0</text>
+
+  <rect x="348" y="215" width="118" height="40" rx="8" fill="#f0fdfa" stroke="#2dd4bf" />
+  <text x="407" y="240" text-anchor="middle" class="val-txt">ŷ₃ = 100.0</text>
+
+  
+  <rect x="506" y="112" width="138" height="88" rx="8" fill="#eef2ff" stroke="#6366f1" />
+  <text x="575" y="142" text-anchor="middle" class="box-title">數值彙總</text>
+  <text x="575" y="164" text-anchor="middle" class="label">(102 + 98 + 100) / 3</text>
+  <text x="575" y="182" text-anchor="middle" class="label">降低預測變異</text>
+
+  
+  <rect x="674" y="121" width="84" height="70" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" />
+  <text x="716" y="151" text-anchor="middle" class="final-txt">最終預測</text>
+  <text x="716" y="173" text-anchor="middle" class="final-txt">ŷ = 100.0</text>
+
+  
+  <line x1="124" y1="160" x2="167" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+  <line x1="124" y1="160" x2="167" y2="160" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+  <line x1="124" y1="160" x2="167" y2="235" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+
+  <line x1="305" y1="85" x2="345" y2="85" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+  <line x1="305" y1="160" x2="345" y2="160" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+  <line x1="305" y1="235" x2="345" y2="235" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+
+  <line x1="466" y1="85" x2="503" y2="142" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+  <line x1="466" y1="160" x2="503" y2="160" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+  <line x1="466" y1="235" x2="503" y2="178" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+
+  <line x1="644" y1="156" x2="671" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)" />
+
+  <text x="24" y="302" class="label">公式：ŷ = (1 / M) Σ ŷ_i（加權平均則為 Σ w_i · ŷ_i / Σ w_i）</text>
+</svg>

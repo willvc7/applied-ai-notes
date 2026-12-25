@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect width="240" height="150" rx="8" fill="#ffd43b" stroke="none"/>
+<path d="M15 17.2L20 28.8L25 39.7L30 50L35 59.7L40 68.8L45 77.2L50 85L55 92.2L60 98.8L65 104.7L70 110L75 114.7L80 118.8L85 122.2L90 125L95 127.2L100 128.8L105 129.7L110 130L115 129.7L120 128.8L125 127.2L130 125L135 122.2L140 118.8L145 114.7L150 110L155 104.7L160 98.8L165 92.2L170 85L175 77.2L180 68.8L185 59.7L190 50L195 39.7L200 28.8L205 17.2"/>
+<circle cx="88" cy="115" r="6.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="110" cy="121" r="6.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="132" cy="115" r="6.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="31" cy="30.2" r="6.5" fill="#fff" stroke-width="3"/>
+<circle cx="45" cy="58.5" r="6.5" fill="#fff" stroke-width="3"/>
+<circle cx="175" cy="58.5" r="6.5" fill="#fff" stroke-width="3"/>
+<circle cx="189" cy="30.2" r="6.5" fill="#fff" stroke-width="3"/>
+<path d="M224 132L224 16M217.8 25.1L224 16L230.2 25.1" stroke-width="3"/>
+</svg>

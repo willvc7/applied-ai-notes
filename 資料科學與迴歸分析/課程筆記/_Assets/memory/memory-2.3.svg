@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect width="240" height="150" rx="8" fill="#ffd43b" stroke="none"/>
+<rect x="16" y="34" width="16" height="84" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="16" y="71.8" width="16" height="46.2" fill="#1b1b1b" stroke="none"/>
+<rect x="40" y="90" width="16" height="28" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="40" y="102.6" width="16" height="15.4" fill="#1b1b1b" stroke="none"/>
+<rect x="64" y="56" width="16" height="62" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="64" y="83.9" width="16" height="34.1" fill="#1b1b1b" stroke="none"/>
+<rect x="88" y="96" width="16" height="22" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="88" y="105.9" width="16" height="12.1" fill="#1b1b1b" stroke="none"/>
+<path d="M10 118H110"/>
+<rect x="136" y="34" width="16" height="84" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="136" y="68" width="16" height="50" fill="#1b1b1b" stroke="none"/>
+<rect x="160" y="90" width="16" height="28" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="184" y="56" width="16" height="62" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="184" y="90" width="16" height="28" fill="#1b1b1b" stroke="none"/>
+<rect x="208" y="96" width="16" height="22" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M130 118H230"/>
+<text x="60" y="141" font-size="15" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#1b1b1b" stroke="none">Ridge</text>
+<text x="180" y="141" font-size="15" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#1b1b1b" stroke="none">Lasso</text>
+</svg>

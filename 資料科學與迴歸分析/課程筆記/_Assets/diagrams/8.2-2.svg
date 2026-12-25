@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" font-family="&#39;Noto Sans TC&#39;, &#39;PingFang TC&#39;, &#39;Microsoft JhengHei&#39;, sans-serif">
+  <defs>
+    
+    <marker id="arrow-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-note" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  
+  <rect width="680" height="420" fill="#ffffff" rx="8" />
+
+  
+  <text x="85" y="42" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">累積解釋變異</text>
+
+  
+  <text x="615" y="345" font-size="17" font-weight="bold" font-style="italic" fill="#1e293b">d</text>
+
+  
+  <line x1="95" y1="70" x2="585" y2="70" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+
+  
+  
+  <line x1="95" y1="340" x2="95" y2="55" stroke="#334155" stroke-width="2" marker-end="url(#arrow-axis)" />
+  
+  <line x1="95" y1="340" x2="605" y2="340" stroke="#334155" stroke-width="2" marker-end="url(#arrow-axis)" />
+
+  
+  
+  <line x1="89" y1="70" x2="95" y2="70" stroke="#334155" stroke-width="2" />
+  <text x="82" y="75" font-size="14" fill="#334155" text-anchor="end">1.0</text>
+  
+  
+  <line x1="89" y1="95" x2="95" y2="95" stroke="#dc2626" stroke-width="2" />
+  <text x="82" y="100" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="end">0.95</text>
+
+  
+  <text x="82" y="345" font-size="14" fill="#334155" text-anchor="end">0.0</text>
+
+  
+  
+  <line x1="150" y1="340" x2="150" y2="346" stroke="#334155" stroke-width="2" />
+  <text x="150" y="364" font-size="14" fill="#334155" text-anchor="middle">10</text>
+
+  
+  <line x1="230" y1="340" x2="230" y2="346" stroke="#334155" stroke-width="2" />
+  <text x="230" y="364" font-size="14" fill="#334155" text-anchor="middle">50</text>
+
+  
+  <line x1="320" y1="340" x2="320" y2="346" stroke="#334155" stroke-width="2" />
+  <text x="320" y="364" font-size="14" fill="#334155" text-anchor="middle">100</text>
+
+  
+  <line x1="415" y1="340" x2="415" y2="346" stroke="#dc2626" stroke-width="2" />
+  <text x="415" y="364" font-size="15" font-weight="bold" fill="#dc2626" text-anchor="middle">154</text>
+
+  
+  <path d="M 95 340 
+           C 130 290, 175 235, 230 190 
+           C 285 145, 345 115, 415 95 
+           C 465 80, 520 73, 585 71" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" />
+
+  
+  <line x1="95" y1="95" x2="415" y2="95" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+
+  
+  <line x1="415" y1="95" x2="415" y2="340" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+
+  
+  <circle cx="415" cy="95" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+
+  
+  <line x1="452" y1="125" x2="426" y2="101" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-note)" />
+  <text x="458" y="130" font-size="14" font-weight="bold" fill="#dc2626">在 0.95 畫水平線</text>
+
+  
+  <line x1="415" y1="392" x2="415" y2="371" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-note)" />
+  <text x="415" y="408" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">對下來得到 154</text>
+</svg>

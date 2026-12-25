@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+__pycache__/
+
+# Obsidian：只保留共用設定
+.obsidian/workspace*.json
+.obsidian/plugins/
+.trash/
+
+# 講義、資料檔不上傳
+*.pdf
+*.csv
+
+.DS_Store
+Thumbs.db

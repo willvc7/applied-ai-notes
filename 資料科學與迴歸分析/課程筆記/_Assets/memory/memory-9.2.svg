@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect width="240" height="150" rx="8" fill="#ffd43b" stroke="none"/>
+<path d="M119.2 48.7L117.9 6" stroke-width="3"/>
+<path d="M119.2 48.7L222.7 144" stroke-width="3"/>
+<path d="M119.2 48.7L12 144" stroke-width="3"/>
+<circle cx="32" cy="34" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="66" cy="26" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="40" cy="60" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="70" cy="56" r="5.5" fill="#1b1b1b" stroke="none"/>
+<path d="M46 38l12 12m0 -12l-12 12" stroke="#fff" stroke-width="9"/>
+<path d="M46 38l12 12m0 -12l-12 12"/>
+<circle cx="166" cy="30" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="200" cy="22" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="174" cy="56" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="204" cy="52" r="5.5" fill="#1b1b1b" stroke="none"/>
+<path d="M180 34l12 12m0 -12l-12 12" stroke="#fff" stroke-width="9"/>
+<path d="M180 34l12 12m0 -12l-12 12"/>
+<circle cx="96" cy="106" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="130" cy="98" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="104" cy="132" r="5.5" fill="#1b1b1b" stroke="none"/>
+<circle cx="134" cy="128" r="5.5" fill="#1b1b1b" stroke="none"/>
+<path d="M110 110l12 12m0 -12l-12 12" stroke="#fff" stroke-width="9"/>
+<path d="M110 110l12 12m0 -12l-12 12"/>
+</svg>

@@ -1,0 +1,79 @@
+---
+import { COURSES, SITE } from '../data/courses.js'
+import { BASE, courseHome, guides, navigation } from '../lib/notes.js'
+const { course, current, tab, outline } = Astro.props
+const groups = course ? navigation(course, tab) : []
+const quick = course ? guides(course) : []
+---
+<aside class="side">
+  <div class="side-head">
+    <a class="brand" href={`${BASE}/`}><img src={`${BASE}/logo.svg`} alt="" width="30" height="30" />{SITE}</a>
+    <button type="button" class="quiet search-open" aria-haspopup="dialog">搜尋<kbd>Ctrl K</kbd></button>
+    <button type="button" class="quiet" id="menu" aria-expanded="false" aria-controls="side-nav">目錄</button>
+  </div>
+  <nav id="side-nav" aria-label="課程目錄">
+    {course
+      ? <a class="home" href={courseHome(course)}>{course.title}</a>
+      : <section>
+          <h2>課程</h2>
+          <ul class="guides">{COURSES.map((c) => <li><a href={courseHome(c)}>{c.title}</a></li>)}</ul>
+        </section>}
+    {quick.length > 0 && <section>
+      <h2>速查</h2>
+      <ul class="guides">
+        {quick.map((g) => (
+          <li>
+            <a href={g.href} aria-current={g.number === current ? 'page' : undefined}>{g.title}</a>
+            {g.number === current && (
+              <ol class="side-outline">
+                {outline.map((h) => <li class={`level-${h.depth}`}><a href={`#${h.id}`} set:html={h.html} /></li>)}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>}
+    {groups.map((group) => (
+      <section>
+        <h2>{group.label}</h2>
+        {group.weeks.map((w) => (
+          <details open={w.notes.some((n) => n.number === current)}>
+            <summary><span>{w.week}</span>{w.title}</summary>
+            <ul>
+              {w.notes.map((n) => (
+                <li>
+                  <a href={n.href} aria-current={n.number === current ? 'page' : undefined}>{n.practice && <span class="kind">練習</span>}{n.title}</a>
+                  {n.number === current && outline.length > 0 && (
+                    <ol class="side-outline">
+                      {outline.map((h) => <li class={`level-${h.depth}`}><a href={`#${h.id}`} set:html={h.html} /></li>)}
+                    </ol>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </section>
+    ))}
+  </nav>
+</aside>
+<script is:inline>
+  // 目錄先捲到目前的筆記
+  {
+    const side = document.querySelector('.side')
+    const item = side.querySelector('a[aria-current]')
+    if (item && item.offsetTop > side.clientHeight * 0.6) side.scrollTop = item.offsetTop - side.clientHeight * 0.3
+  }
+</script>
+<script>
+  const side = document.querySelector('.side')!
+  side.querySelector('.side-outline')?.addEventListener('click', () => {
+    side.classList.remove('menu-open')
+    menu.setAttribute('aria-expanded', 'false')
+  })
+  const menu = document.querySelector<HTMLButtonElement>('#menu')!
+  menu.addEventListener('click', () => {
+    const open = side.classList.toggle('menu-open')
+    menu.setAttribute('aria-expanded', String(open))
+  })
+</script>

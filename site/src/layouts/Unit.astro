@@ -1,0 +1,28 @@
+---
+import Base from './Base.astro'
+import { TABS, href, units } from '../lib/notes.js'
+
+const { course, number, tab, outline, description } = Astro.props
+const unit = units(course).find((u) => u.number === number)
+const kind = unit.practice ? '課堂練習' : unit.guide && '速查'
+const label = kind || TABS.find(([id]) => id === tab)[1]
+---
+<Base course={course} title={`${unit.title} ${label}`} heading={unit.title} description={description} current={unit.parent ?? number} tab={tab} outline={outline}>
+  <Fragment slot="head">
+    <slot name="action" />
+    {kind ? <span class="kind">{kind}</span> : <nav class="tabs" aria-label="筆記分頁">
+      {TABS.map(([id, name]) => unit[id]
+        ? <a href={href(unit, id)} aria-current={id === tab ? 'page' : undefined}>{name}</a>
+        : <span aria-disabled="true" title={`這篇沒有${name}`}>{name}</span>)}
+    </nav>}
+  </Fragment>
+  <slot />
+</Base>
+<script is:inline define:vars={{ last: { title: unit.title, label }, course: course.id }}>
+  // 記住最後看的頁面，首頁可以接著讀（只存在這台電腦的瀏覽器）
+  try {
+    const value = JSON.stringify({ ...last, href: location.pathname })
+    localStorage.setItem('last:', value)
+    localStorage.setItem(`last:${course}`, value)
+  } catch {}
+</script>

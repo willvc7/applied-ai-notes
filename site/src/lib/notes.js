@@ -1,0 +1,281 @@
+// 從 Obsidian 的資料夾讀出週次、筆記與測驗清單。只讀取，不修改。
+import fs from 'node:fs'
+import path from 'node:path'
+import { COURSES } from '../data/courses.js'
+import { headingKey, labelHtml, readHeadings, render, searchSections } from './markdown.js'
+
+// 各課程資料夾裡的位置
+const at = (course, ...parts) => path.join(path.resolve('..'), course.dir, ...parts)
+const notesDir = (course) => at(course, '課程筆記')
+export const quizFile = (course, title) => at(course, '測驗', `${title}.md`)
+const list = (dir, options) => (fs.existsSync(dir) ? fs.readdirSync(dir, options) : [])
+
+// 網站根目錄：本機是空字串，上線後是 /applied-ai-notes
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
+export const courseHome = (course) => `${BASE}/${course.id}/`
+
+export const TABS = [['concept', '觀念', ''], ['code', '實作', '/code'], ['quiz', '測驗', '/quiz']]
+
+const quizTitles = (course) =>
+  list(at(course, '測驗')).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3))
+
+const numberOf = (title) => title.match(/^[\d.]+/)[0].replace(/\.$/, '')
+
+// 圖片與互動圖：檔名 → 完整路徑（可以放在 _Assets 的子資料夾）
+const readAssets = (course) => new Map(list(path.join(notesDir(course), '_Assets'), { recursive: true, withFileTypes: true })
+  .filter((f) => f.isFile()).map((f) => [f.name, path.join(f.parentPath, f.name)]))
+// 開發時每次重讀，存檔後重新整理就看得到；正式建置每門課只讀一次
+const cached = (read) => {
+  const cache = new Map()
+  return (course) => {
+    if (!import.meta.env.PROD) return read(course)
+    if (!cache.has(course.id)) cache.set(course.id, read(course))
+    return cache.get(course.id)
+  }
+}
+export const assets = cached(readAssets)
+
+const byNumber = (a, b) => a.number.localeCompare(b.number, 'en', { numeric: true })
+
+function readFile(file) {
+  const source = fs.readFileSync(file, 'utf8').replace(/\r/g, '')
+  const [, front = '', body] = source.match(/^(?:---\n([\s\S]*?)\n---\n)?([\s\S]*)$/)
+  const field = (name) => front.match(new RegExp(`^${name}: *(.+)$`, 'm'))?.[1].trim().replace(/^(["'])(.*)\1$/, '$2')
+  return { name: path.basename(file, '.md'), body, description: field('description'), video: field('url'), headings: readHeadings(body) }
+}
+
+// 課堂練習：每週一篇練習，部分另有「完整實驗記錄」附錄；沒有觀念與測驗分頁
+function readPractices(course) {
+  const dirOf = (week) => at(course, '課堂練習', week)
+  const weeks = list(at(course, '課堂練習')).filter((d) => /^W\d+$/.test(d)).sort((a, b) => a.slice(1) - b.slice(1))
+  return weeks.flatMap((dir) => fs.readdirSync(dirOf(dir)).filter((f) => f.endsWith('.md')).map((f) => {
+    const note = readFile(path.join(dirOf(dir), f))
+    const appendix = !note.name.includes('實作')
+    const slug = dir.toLowerCase()
+    // 第一行是整篇的簡介，移到頁首顯示
+    const [, first, rest] = note.body.match(/^\s*([^\n]*)\n([\s\S]*)$/)
+    const code = appendix || /^[>#`|-]/.test(first) ? note : { ...note, description: note.description ?? first, body: rest }
+    return { number: appendix ? `${slug}-log` : slug, title: note.name.replace(/（實作）$/, ''), week: Number(dir.slice(1)), code, practice: true, parent: appendix ? slug : undefined }
+  }))
+}
+
+// 速查頁：技能表是一篇筆記；坑總整理由各篇實作裡標題以「坑」開頭的提示框自動彙整；
+// 圖像記憶總覽由各篇觀念裡的 [!memory] 卡片自動彙整
+function readGuides(course, units) {
+  const parts = ['# 實作坑總整理']
+  for (const [group, weeks] of course.groups) {
+    const found = units.filter((u) => u.code && !u.parent && weeks[u.week]).map((u) => pitfallsOf(u.code)).filter(Boolean)
+    if (found.length) parts.push(`## ${group}`, ...found)
+  }
+  const body = parts.join('\n\n')
+  const cards = cardsOf(course, units)
+  const skills = path.join(notesDir(course), '入手技能速查表.md')
+  return [
+    fs.existsSync(skills) && { number: 'skills', title: '入手技能速查表', concept: readFile(skills), guide: true },
+    parts.length > 1 && { number: 'pitfalls', title: '實作坑總整理', concept: { name: '實作坑總整理', body, description: '各篇實作筆記裡的坑，自動彙整在這裡；點標題可以回到原文。', headings: readHeadings(body) }, guide: true },
+    cards.includes('[!memory]') && { number: 'memory', title: '圖像記憶總覽', concept: { name: '圖像記憶總覽', body: cards, description: '一個概念一張圖，自動彙整自各篇觀念筆記；先看圖回想，再讀文字核對。', headings: readHeadings(cards) }, guide: true },
+  ]
+}
+
+function cardsOf(course, units) {
+  const parts = ['# 圖像記憶總覽']
+  for (const [group, weeks] of course.groups) {
+    const found = units.filter((u) => u.concept && weeks[u.week]).flatMap((u) =>
+      [...u.concept.body.matchAll(/^>\s?\[!memory\].*(?:\n>.*)*/gm)].map(([card]) => `${card}\n>\n> 出處：[[${u.concept.name}]]`))
+    if (found.length) parts.push(`## ${group}`, ...found)
+  }
+  return parts.join('\n\n')
+}
+
+function pitfallsOf(note) {
+  const found = []
+  let heading = ''
+  let fence = false
+  let box = null
+  for (const line of note.body.split('\n')) {
+    if (box && line.startsWith('>')) { box.lines.push(line); continue }
+    box = null
+    if (/^```/.test(line)) fence = !fence
+    if (fence) continue
+    const title = line.match(/^#{1,6}\s+(.+?)\s*$/)?.[1]
+    if (title) heading = title
+    if (/^>\s?\[!\w+\][-+]?\s*坑/.test(line)) found.push(box = { heading, lines: [line] })
+  }
+  if (!found.length) return ''
+  // 同一篇裡的連結（[[#標題]]）離開原文後，要補上筆記名稱
+  const boxes = found.map(({ heading: at, lines }) => [
+    ...lines,
+    ...(at.includes('坑') ? [] : ['>', `> 出處：[[${note.name}#${at}|${at}]]`]),
+  ].join('\n').replaceAll('[[#', `[[${note.name}#`))
+  const section = found.find((f) => f.heading.includes('坑'))?.heading
+  return [`### [[${note.name}${section ? `#${section}` : ''}|${note.name.replace(/（實作）$/, '')}]]`, ...boxes].join('\n\n')
+}
+
+// 一個單元 = 觀念篇＋實作篇（編號多一個 .1）＋測驗；10.x 只有實作篇
+function readUnits(course) {
+  const quizzes = new Map(quizTitles(course).map((t) => [numberOf(t), t]))
+  const units = []
+  for (const dir of fs.readdirSync(notesDir(course)).filter((d) => /^W\d+$/.test(d))) {
+    const files = fs.readdirSync(path.join(notesDir(course), dir)).filter((f) => /^\d.*\.md$/.test(f)).map((f) => readFile(path.join(notesDir(course), dir, f)))
+    const concepts = files.filter((f) => !f.name.includes('實作'))
+    const add = (number, title, concept, code) =>
+      units.push({ number, title, week: Number(dir.slice(1)), concept, code, quiz: quizzes.get(number) })
+    for (const concept of concepts) {
+      const number = numberOf(concept.name)
+      add(number, concept.name, concept, files.find((f) => f.name.includes('實作') && numberOf(f.name) === `${number}.1`))
+    }
+    for (const code of files.filter((f) => f.name.includes('實作') && !concepts.some((c) => `${numberOf(c.name)}.1` === numberOf(f.name)))) {
+      add(numberOf(code.name), code.name.replace(/（實作）$/, ''), undefined, code)
+    }
+  }
+  const all = [...units.sort(byNumber), ...readPractices(course)]
+  return [...all, ...readGuides(course, all)].filter(Boolean).map((u) => ({ ...u, course }))
+}
+
+export const units = cached(readUnits)
+export const findCourse = (id) => COURSES.find((c) => c.id === id)
+// 給各頁面產生網址用：每門課中符合條件的單元
+export const paths = (key, filter) => COURSES.flatMap((course) => units(course).filter(filter).map((u) => ({ params: { course: course.id, [key]: u.number } })))
+
+export const href = (unit, tab) => courseHome(unit.course) + (unit.practice ? `practice/${unit.number}/` : `${unit.number}${TABS.find(([id]) => id === tab)[2]}/`)
+
+export const guides = (course) => units(course).filter((u) => u.guide).map((u) => ({ number: u.number, title: u.title, href: href(u, 'concept') }))
+
+export function navigation(course, tab) {
+  const all = units(course)
+  return course.groups.map(([label, weeks]) => ({
+    label,
+    weeks: Object.entries(weeks).map(([week, title]) => ({
+      week: Number(week),
+      title,
+      // 換單元時留在同一種分頁；沒有的話開第一個有內容的分頁
+      notes: all.filter((u) => u.week === Number(week) && !u.parent).map((u) => ({
+        title: u.title, practice: u.practice, number: u.number, href: href(u, u[tab] ? tab : TABS.find(([id]) => u[id])[0]),
+        tabs: u.practice ? [] : TABS.filter(([id]) => u[id]).map(([id, name]) => ({ name, href: href(u, id) })),
+      })),
+    })),
+  }))
+}
+
+function findHeading(note, raw) {
+  const key = headingKey(raw)
+  return note.headings.find((h) => h.key === key)
+}
+
+function codeOf(note, title, numbers) {
+  const heading = findHeading(note, title)
+  if (!heading) throw new Error(`摘錄：${note.name} 找不到「${title}」`)
+  const lines = note.body.split('\n')
+  let inside = false
+  let fence = false
+  let block = null
+  const blocks = []
+  for (const line of lines) {
+    if (/^```/.test(line)) {
+      if (!fence && inside && /^```python/.test(line)) block = []
+      else if (fence && block) { blocks.push(block.join('\n')); block = null }
+      fence = !fence
+      continue
+    }
+    if (block) block.push(line)
+    if (!fence && /^#{1,6}\s/.test(line)) inside = headingKey(line.replace(/^#+\s+/, '')) === heading.key
+  }
+  return {
+    heading,
+    blocks: numbers.map((n) => blocks[n - 1] ?? (() => { throw new Error(`摘錄：${note.name}「${title}」沒有第 ${n} 段程式碼`) })()),
+  }
+}
+
+export const problems = new Set()
+
+// 把 [[筆記#標題]] 換成網址；[[#標題]] 指向 note 自己
+// 先找同一門課，再找其他課；連結寫了課程資料夾時，只找那一門
+function linker(course, note, self) {
+  const pagesOf = (c) => new Map(units(c).flatMap((u) => ['concept', 'code'].filter((t) => u[t]).map((t) => [u[t].name, { note: u[t], href: href(u, t) }])))
+  const books = [course, ...COURSES.filter((c) => c !== course)].map((c) => ({ dir: c.dir, pages: pagesOf(c) }))
+  const lookup = (name) => {
+    const folders = name.split('/')
+    const title = folders.pop().trim()
+    const named = books.filter((b) => folders.includes(b.dir))
+    return (named.length ? named : books).map((b) => b.pages.get(title)).find(Boolean)
+  }
+  return (target) => {
+    const [name, ...sections] = target.split('#')
+    const page = name ? lookup(name) : { note, href: self }
+    if (!page) { problems.add(`${note.name}：找不到筆記 ${target}`); return null }
+    if (!sections.length) return { href: page.href }
+    const heading = findHeading(page.note, sections.at(-1))
+    if (!heading) problems.add(`${note.name}：找不到標題 ${target}`)
+    return { href: page.href + (heading ? `#${heading.id}` : '') }
+  }
+}
+
+// 首頁：index.md 裡各週的「章節摘要」
+export function weekSummaries(course) {
+  const file = at(course, 'index.md')
+  if (!fs.existsSync(file)) return new Map()
+  const note = readFile(file)
+  const resolve = linker(course, note, courseHome(course))
+  const none = () => { throw new Error('章節摘要不支援圖片') }
+  return new Map(note.body.split(/^(?=## W\d+_)/m).slice(1).map((part) => {
+    const week = Number(part.match(/^## W(\d+)_/)[1])
+    const lines = part.split('\n')
+    const from = lines.findIndex((l) => /^\s*>\s*\[!info\][-+]?\s*章節摘要/.test(l))
+    if (from < 0) return [week, '']
+    const box = []
+    for (const line of lines.slice(from + 1)) {
+      if (!/^\s*>/.test(line)) break
+      box.push(line.replace(/^\s*> ?/, ''))
+    }
+    return [week, render(box.join('\n'), { headings: [], resolve, asset: none, imageSize: none }).html]
+  }))
+}
+
+// 坑總整理和圖像記憶總覽是各篇的副本，不重複列入
+export const searchPages = () => COURSES.flatMap(units).filter((u) => !['pitfalls', 'memory'].includes(u.number)).flatMap((u) => ['concept', 'code'].filter((t) => u[t]).map((t) => ({
+  title: u.title,
+  course: COURSES.length > 1 ? u.course.title : undefined,
+  label: u.practice ? '課堂練習' : u.guide ? '速查' : TABS.find(([id]) => id === t)[1],
+  href: href(u, t),
+  sections: searchSections(u[t].body, u[t].headings),
+})))
+
+export function loadNote(course, number, tab) {
+  const unit = units(course).find((u) => u.number === number)
+  const note = unit[tab]
+  const resolve = linker(course, note, href(unit, tab))
+
+  const excerpts = new Map()
+  if (tab === 'concept') {
+    for (const [title, sources] of Object.entries(course.excerpts?.[number] ?? {})) {
+      const place = findHeading(note, title)
+      if (!place) throw new Error(`摘錄：${note.name} 找不到「${title}」`)
+      const found = sources.map(([heading, ...numbers]) => codeOf(unit.code, heading, numbers))
+      excerpts.set(place.id, {
+        blocks: found.flatMap((f) => f.blocks),
+        href: `${href(unit, 'code')}#${found[0].heading.id}`,
+        label: found[0].heading.label.replace(/`/g, ''),
+      })
+    }
+  }
+  const files = assets(course)
+  const asset = (file) => {
+    if (!files.has(file)) throw new Error(`${note.name}：找不到檔案 ${file}`)
+    return `${courseHome(course)}assets/${encodeURIComponent(file)}`
+  }
+  const imageSize = (file) => {
+    asset(file)
+    const data = fs.readFileSync(files.get(file))
+    if (file.endsWith('.png')) return [data.readUInt32BE(16), data.readUInt32BE(20)]
+    const box = data.toString('utf8').match(/<svg[^>]*\sviewBox="([^"]+)"/)
+    if (!box) throw new Error(`${note.name}：${file} 沒有 viewBox，無法得知尺寸`)
+    return box[1].trim().split(/[\s,]+/).slice(2).map(Number)
+  }
+  const page = render(note.body, { headings: note.headings, resolve, asset, imageSize, sideBySide: tab === 'code', excerpts })
+  if (excerpts.size) throw new Error(`摘錄沒有放進 ${note.name}：${[...excerpts.keys()]}`)
+
+  // 大綱：小節不多時列到第三層
+  const sections = note.headings.filter((h) => h.depth === 2 || h.depth === 3)
+  const main = sections.filter((h) => h.depth === 2)
+  return { ...page, note, outline: (unit.guide || sections.length <= 14 ? sections : main).map((h) => ({ ...h, html: labelHtml(h.label) })) }
+}

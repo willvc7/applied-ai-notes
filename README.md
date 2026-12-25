@@ -1,0 +1,34 @@
+# Applied AI Notes
+
+AI 相關課程的筆記與網站：觀念、Python 實作、概念填空測驗。
+
+網站：<https://willvc7.github.io/applied-ai-notes/>
+
+## 課程
+
+| 課程 | 內容 | 課程來源 |
+|---|---|---|
+| [資料科學與迴歸分析](https://willvc7.github.io/applied-ai-notes/data-science/) | 迴歸、分類、SVM、決策樹、集成學習、降維、分群 | 林長鋆教授，[機器學習實作影片](https://www.youtube.com/@chang-yunlin3868) |
+
+## 特色
+
+- 觀念與 scikit-learn 實作互相對照，內容以最新版套件的行為為準
+- 概念填空測驗、入手技能速查表、實作坑總整理、圖像記憶卡
+- 筆記用 Obsidian 撰寫，網站用 Astro 自製，支援公式、流程圖、互動圖與全文搜尋
+
+## 資料夾
+
+| 位置 | 內容 |
+|---|---|
+| `資料科學與迴歸分析/` | 筆記原始檔（Obsidian Markdown） |
+| `site/` | 網站程式（Astro） |
+
+## 在本機預覽
+
+需要 Node.js 24。
+
+```bash
+cd site
+npm ci
+npm run dev
+```

@@ -1,0 +1,34 @@
+---
+import Unit from '../layouts/Unit.astro'
+import { loadNote } from '../lib/notes.js'
+
+const { course, number, tab } = Astro.props
+const { html, chapters, outline, note } = loadNote(course, number, tab)
+---
+<Unit course={course} number={number} tab={tab} outline={outline} description={note.description}>
+  <div class="intro">
+    <div>
+      <p class="description">{note.description}</p>
+      {chapters.length > 0 && (
+        <section class="chapters" aria-label="影片章節">
+          <h2>影片章節</h2>
+          <ul>
+            {chapters.map((c) => (
+              <li><a href={`${note.video}?t=${c.seconds}`} target="_blank" rel="noopener"><span>{c.time}</span>{c.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+    <nav class="outline" aria-label="大綱">
+      <h2>大綱</h2>
+      <ul>
+        {outline.map((h) => <li class={`level-${h.depth}`}><a href={`#${h.id}`} set:html={h.html} /></li>)}
+      </ul>
+    </nav>
+  </div>
+  <article class="note" data-page={`${course.id}/${number}/${tab}`} set:html={html} />
+</Unit>
+<script>
+  import '../scripts/note.js'
+</script>
