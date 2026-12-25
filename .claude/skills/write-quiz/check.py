@@ -1,8 +1,9 @@
 """檢查測驗草稿的格式與答案洩漏。只讀取，不修改檔案。
 
-用法：python check.py            檢查全部
-      python check.py 7.1 9.4    只檢查指定章節
-      python check.py --all      連跨題的重複用詞也列出
+用法：python check.py                    檢查所有課程
+      python check.py 課程資料夾         只檢查一門課
+      python check.py 課程資料夾 7.1 9.4 只檢查指定章節
+      python check.py --all              連跨題的重複用詞也列出
 """
 import re
 import sys
@@ -10,8 +11,8 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parents[3]
-QUIZ = ROOT / '資料科學與迴歸分析' / '測驗'
-NOTES = {p.stem for p in (ROOT / '資料科學與迴歸分析' / '課程筆記').rglob('*.md')}
+COURSES = {d.parent.name: d for d in sorted(ROOT.glob('*/測驗'))}
+NOTES = {name: {p.stem for p in (ROOT / name / '課程筆記').rglob('*.md')} for name in COURSES}
 BLANK = re.compile(r'==(.+?)==')
 CHOICES = re.compile(r'（[^（）]*／[^（）]*）')
 
@@ -39,7 +40,7 @@ def words(answer):
 def check(path):
     questions, errors = parse(path)
     same, cross = [], []
-    if path.stem not in NOTES:
+    if path.stem not in NOTES[path.parent.parent.name]:
         errors.append('找不到同名的筆記')
     if [q[0] for q in questions] != list(range(1, len(questions) + 1)):
         errors.append('題號不連續')
@@ -65,9 +66,12 @@ def check(path):
 
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-files = [p for p in sorted(QUIZ.glob('*.md')) if not args or p.stem.split()[0] in args]
-if not files:
-    sys.exit('找不到符合的測驗檔')
+chosen = [a for a in args if a in COURSES] or list(COURSES)
+chapters = [a for a in args if a not in COURSES]
+files = [p for name in chosen for p in sorted(COURSES[name].glob('*.md')) if not chapters or p.stem.split()[0] in chapters]
+unknown = set(chapters) - {p.stem.split()[0] for p in files}
+if unknown or not files:
+    sys.exit(f'找不到課程或章節：{"、".join(sorted(unknown)) or "沒有測驗檔"}')
 total = blanks = failed = 0
 for path in files:
     count, b, errors, same, cross = check(path)
@@ -76,6 +80,6 @@ for path in files:
     if '--all' in sys.argv:
         shown += [f'  跨題重複：{c}' for c in dict.fromkeys(cross)]
     if shown:
-        print(path.stem, *shown, sep='\n')
+        print(f'{path.parent.parent.name}／{path.stem}', *shown, sep='\n')
 print(f'{len(files)} 篇，{total} 題，{blanks} 格，{failed} 個錯誤')
 sys.exit(bool(failed))
