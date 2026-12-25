@@ -2,8 +2,6 @@
 
 AI 相關課程的筆記與網站：觀念、Python 實作、概念填空測驗。
 
-網站：<https://willvc7.github.io/applied-ai-notes/>
-
 ## 課程
 
 | 課程 | 內容 | 課程來源 |
@@ -20,8 +18,8 @@ AI 相關課程的筆記與網站：觀念、Python 實作、概念填空測驗�
 
 | 位置 | 內容 |
 |---|---|
-| `資料科學與迴歸分析/` | 筆記原始檔（Obsidian Markdown） |
 | `site/` | 網站程式（Astro） |
+| `資料科學與迴歸分析/` | 筆記原始檔（Obsidian Markdown） |
 
 ## 在本機預覽
 
