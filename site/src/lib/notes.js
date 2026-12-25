@@ -21,9 +21,17 @@ const quizTitles = (course) =>
 
 const numberOf = (title) => title.match(/^[\d.]+/)[0].replace(/\.$/, '')
 
-// 圖片與互動圖：檔名 → 完整路徑（可以放在 _Assets 的子資料夾）
-const readAssets = (course) => new Map(list(path.join(notesDir(course), '_Assets'), { recursive: true, withFileTypes: true })
-  .filter((f) => f.isFile()).map((f) => [f.name, path.join(f.parentPath, f.name)]))
+// 圖片與互動圖：檔名 → 完整路徑。課程裡任何位置的 _Assets 都會讀，包含子資料夾；筆記只用檔名引用，所以檔名不可重複
+function readAssets(course) {
+  const files = new Map()
+  for (const f of list(at(course), { recursive: true, withFileTypes: true })) {
+    const file = path.join(f.parentPath, f.name)
+    if (!f.isFile() || !path.relative(at(course), f.parentPath).split(path.sep).includes('_Assets')) continue
+    if (files.has(f.name)) throw new Error(`圖片檔名重複：${files.get(f.name)}、${file}`)
+    files.set(f.name, file)
+  }
+  return files
+}
 // 開發時每次重讀，存檔後重新整理就看得到；正式建置每門課只讀一次
 const cached = (read) => {
   const cache = new Map()
