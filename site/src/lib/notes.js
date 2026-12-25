@@ -6,7 +6,7 @@ import { headingKey, labelHtml, readHeadings, render, searchSections } from './m
 
 // 各課程資料夾裡的位置
 const at = (course, ...parts) => path.join(path.resolve('..'), course.dir, ...parts)
-const notesDir = (course) => at(course, '課程筆記')
+const notesDir = (course) => at(course, '筆記')
 export const quizFile = (course, title) => at(course, '測驗', `${title}.md`)
 const list = (dir, options) => (fs.existsSync(dir) ? fs.readdirSync(dir, options) : [])
 
@@ -52,10 +52,10 @@ function readFile(file) {
   return { name: path.basename(file, '.md'), body, description: field('description'), video: field('url'), headings: readHeadings(body) }
 }
 
-// 課堂練習：每週一篇練習，部分另有「完整實驗記錄」附錄；沒有觀念與測驗分頁
+// 練習：每週一篇練習，部分另有「完整實驗記錄」附錄；沒有觀念與測驗分頁
 function readPractices(course) {
-  const dirOf = (week) => at(course, '課堂練習', week)
-  const weeks = list(at(course, '課堂練習')).filter((d) => /^W\d+$/.test(d)).sort((a, b) => a.slice(1) - b.slice(1))
+  const dirOf = (week) => at(course, '練習', week)
+  const weeks = list(at(course, '練習')).filter((d) => /^W\d+$/.test(d)).sort((a, b) => a.slice(1) - b.slice(1))
   return weeks.flatMap((dir) => fs.readdirSync(dirOf(dir)).filter((f) => f.endsWith('.md')).map((f) => {
     const note = readFile(path.join(dirOf(dir), f))
     const appendix = !note.name.includes('實作')
@@ -172,7 +172,7 @@ function findHeading(note, raw) {
 
 function codeOf(note, title, numbers) {
   const heading = findHeading(note, title)
-  if (!heading) throw new Error(`摘錄：${note.name} 找不到「${title}」`)
+  if (!heading) return undefined
   const lines = note.body.split('\n')
   let inside = false
   let fence = false
@@ -190,11 +190,16 @@ function codeOf(note, title, numbers) {
   }
   return {
     heading,
-    blocks: numbers.map((n) => blocks[n - 1] ?? (() => { throw new Error(`摘錄：${note.name}「${title}」沒有第 ${n} 段程式碼`) })()),
+    blocks: numbers.map((n) => blocks[n - 1]),
   }
 }
 
-export const problems = new Set()
+// 連結或摘錄失效時只提醒，不中斷網站
+const problems = new Set()
+function warn(message) {
+  if (!problems.has(message)) console.warn(`[提醒] ${message}`)
+  problems.add(message)
+}
 
 // 把 [[筆記#標題]] 換成網址；[[#標題]] 指向 note 自己
 // 先找同一門課，再找其他課；連結寫了課程資料夾時，只找那一門
@@ -210,10 +215,10 @@ function linker(course, note, self) {
   return (target) => {
     const [name, ...sections] = target.split('#')
     const page = name ? lookup(name) : { note, href: self }
-    if (!page) { problems.add(`${note.name}：找不到筆記 ${target}`); return null }
+    if (!page) { warn(`${note.name}：找不到筆記 ${target}`); return null }
     if (!sections.length) return { href: page.href }
     const heading = findHeading(page.note, sections.at(-1))
-    if (!heading) problems.add(`${note.name}：找不到標題 ${target}`)
+    if (!heading) warn(`${note.name}：找不到標題 ${target}`)
     return { href: page.href + (heading ? `#${heading.id}` : '') }
   }
 }
@@ -257,8 +262,11 @@ export function loadNote(course, number, tab) {
   if (tab === 'concept') {
     for (const [title, sources] of Object.entries(course.excerpts?.[number] ?? {})) {
       const place = findHeading(note, title)
-      if (!place) throw new Error(`摘錄：${note.name} 找不到「${title}」`)
-      const found = sources.map(([heading, ...numbers]) => codeOf(unit.code, heading, numbers))
+      const found = unit.code ? sources.map(([heading, ...numbers]) => codeOf(unit.code, heading, numbers)) : []
+      if (!place || !found.length || !found.every((f) => f?.blocks.every(Boolean))) {
+        warn(`${note.name}：「${title}」旁的程式碼摘錄對不上標題或程式碼，先不顯示`)
+        continue
+      }
       excerpts.set(place.id, {
         blocks: found.flatMap((f) => f.blocks),
         href: `${href(unit, 'code')}#${found[0].heading.id}`,

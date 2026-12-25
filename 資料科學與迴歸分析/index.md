@@ -1,6 +1,7 @@
 ---
 title: Home
-description: 資料科學與迴歸分析課程筆記索引，涵蓋 AI 概念、線性迴歸、最小平方法、梯度下降法、多項式迴歸、正則化迴歸、邏輯斯迴歸、Softmax 迴歸、模型評估、SVM 系列、決策樹、集成學習、Boosting、Stacking、降維（PCA、Kernel PCA、LLE）、分群（K-means、DBSCAN、Gaussian Mixtures），以及分群應用（圖像分割、K-means 特徵、半監督式學習）。
+id: data-science
+description: 從線性迴歸到 Gaussian Mixtures：觀念、scikit-learn 實作與概念填空測驗。
 tags:
   - 資料科學與迴歸分析
 channel: 林長鋆 (Chang-Yun Lin)
@@ -11,6 +12,30 @@ source:
 
 > [!tip] [[入手技能速查表]]
 > 依「我要做什麼」查 sklearn 指令。
+
+## 目錄
+
+- 迴歸
+	- W1 機器學習基礎與線性迴歸
+	- W2 最小平方法與梯度下降
+	- W3 多項式擴展與正則化
+- 分類與評估
+	- W4 邏輯斯迴歸與 Softmax
+	- W5 模型評估與超參數調整
+	- W6 支持向量機
+	- W7 SVM 迴歸與多類別分類
+- 決策樹與集成
+	- W8 決策樹
+	- W9 Bagging 與隨機森林
+	- W10 Boosting 與 Stacking
+- 專案實例
+	- W11 迴歸與分類實例
+- 非監督式學習
+	- W12 降維
+	- W13 分群
+	- W14 Gaussian Mixtures 與應用
+
+---
 
 ## W1_機器學習基礎與線性迴歸簡介
 
