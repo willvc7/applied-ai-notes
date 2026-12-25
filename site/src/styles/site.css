@@ -131,7 +131,6 @@ code { padding: 2px 6px; border-radius: 4px; background: var(--panel); font: 0.8
 
 /* 筆記內文 */
 .note { padding: 0 var(--gap); line-height: 1.85; overflow-wrap: break-word; }
-.note > :is(p, ul, ol, .formula) { max-width: 46em; }
 .note :is(p, ul, ol) { margin: 12px 0; }
 .note :is(ul, ol) { padding-left: 1.5em; }
 .note li { margin: 4px 0; }
