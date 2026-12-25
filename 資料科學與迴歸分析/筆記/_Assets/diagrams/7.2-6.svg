@@ -1,0 +1,82 @@
+<svg width="950" height="510" viewBox="0 0 950 510" xmlns="http://www.w3.org/2000/svg" style="background-color: #f8fafc; border-radius: 12px; font-family: -apple-system, BlinkMacSystemFont, &#39; Segoe UI&#39; , Roboto, sans-serif">
+  <text x="475" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Random Patches 與 Random Forest 的樹內部分岔差異</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- 頂部共用：全體特徵池 -->
+  <g filter="url(#shadow)">
+    <rect x="275" y="55" width="400" height="45" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2" />
+    <text x="475" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#312e81">原始全體特徵池：[ F1, F2, F3, F4, F5 ]</text>
+    <text x="475" y="91" text-anchor="middle" font-size="10" fill="#4f46e5">（所有特徵的總集合）</text>
+  </g>
+
+  <!-- 左側：Random Patches -->
+  <text x="237" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">1. Random Patches</text>
+  <g filter="url(#shadow)">
+    <rect x="40" y="145" width="395" height="340" rx="8" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2" />
+    <text x="237" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">訓練開始前「一次性抽樣」並鎖死</text>
+    
+    <!-- 抽中並鎖定框 (寬度 150，與根節點一致) -->
+    <rect x="162" y="190" width="150" height="30" rx="4" fill="#ffffff" stroke="#0d9488" />
+    <text x="237" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">抽中並鎖定: [ F1, F3 ]</text>
+
+    <!-- 樹根節點 (y=240) -->
+    <rect x="162" y="240" width="150" height="40" rx="6" fill="#ffffff" stroke="#0d9488" />
+    <text x="237" y="257" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">根節點 (Root)</text>
+    <text x="237" y="271" text-anchor="middle" font-size="9" fill="#047857">只能從 [F1, F3] 挑選</text>
+
+    <!-- 分支 -->
+    <path d="M 200 280 L 120 330" fill="none" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 274 280 L 354 330" fill="none" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- 子節點 -->
+    <rect x="60" y="335" width="120" height="40" rx="4" fill="#ffffff" stroke="#0d9488" />
+    <text x="120" y="352" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">左子節點</text>
+    <text x="120" y="366" text-anchor="middle" font-size="9" fill="#047857">只能從 [F1, F3] 挑選</text>
+
+    <rect x="294" y="335" width="120" height="40" rx="4" fill="#ffffff" stroke="#0d9488" />
+    <text x="354" y="352" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">右子節點</text>
+    <text x="354" y="366" text-anchor="middle" font-size="9" fill="#047857">只能從 [F1, F3] 挑選</text>
+
+    <!-- 底部說明文字 -->
+    <text x="237" y="440" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">🔒 綁死不變：其他特徵 F2, F4, F5 完全碰不到</text>
+  </g>
+
+  <!-- 右側：Random Forest -->
+  <text x="712" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">2. Random Forest</text>
+  <g filter="url(#shadow)">
+    <rect x="515" y="145" width="395" height="340" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
+    <text x="712" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">每個節點分岔時「從全體特徵重新抽樣」</text>
+
+    <!-- 樹根節點 (y=240) -->
+    <rect x="637" y="240" width="150" height="40" rx="6" fill="#ffffff" stroke="#2563eb" />
+    <text x="712" y="257" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">根節點 (Root)</text>
+    <text x="712" y="271" text-anchor="middle" font-size="9" fill="#2563eb">從 F1~F5 抽樣: [ F1, F2 ]</text>
+
+    <!-- 分支 -->
+    <path d="M 675 280 L 595 330" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+    <path d="M 749 280 L 829 330" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+
+    <!-- 子節點 -->
+    <rect x="535" y="335" width="120" height="40" rx="4" fill="#ffffff" stroke="#2563eb" />
+    <text x="595" y="352" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">左子節點</text>
+    <text x="595" y="366" text-anchor="middle" font-size="9" fill="#2563eb">再從 F1~F5 抽: [ F3, F5 ]</text>
+
+    <rect x="769" y="335" width="120" height="40" rx="4" fill="#ffffff" stroke="#2563eb" />
+    <text x="829" y="352" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">右子節點</text>
+    <text x="829" y="366" text-anchor="middle" font-size="9" fill="#2563eb">再從 F1~F5 抽: [ F2, F4 ]</text>
+
+    <!-- 底部說明文字 -->
+    <text x="712" y="440" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">⚡ 動態抽籤：每一層、每個節點都能接觸到全體特徵</text>
+  </g>
+</svg>

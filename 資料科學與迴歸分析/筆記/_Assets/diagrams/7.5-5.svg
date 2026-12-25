@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" width="100%" style="font-family: -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, &#39;Noto Sans TC&#39;, sans-serif; background:#ffffff; border-radius:10px;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  
+  <text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">尋找最佳樹數 N* 完整流程</text>
+
+  
+  <rect x="30" y="64" width="120" height="56" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="90" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">1. 原始資料集</text>
+  <text x="90" y="106" text-anchor="middle" font-size="11" fill="#475569">Full Dataset</text>
+
+  
+  <path d="M 150 92 L 185 92 L 185 82 L 210 82" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 185 92 L 185 162 L 210 162" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+  <path d="M 185 162 L 185 288 L 210 288" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+
+  
+  <rect x="216" y="54" width="136" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="284" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">Training set</text>
+  <text x="284" y="96" text-anchor="middle" font-size="11" fill="#1d4ed8">訓練 N_max 棵樹</text>
+
+  
+  <rect x="216" y="134" width="136" height="56" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="284" y="158" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">Validation set</text>
+  <text x="284" y="176" text-anchor="middle" font-size="11" fill="#b45309">計算各 N 的誤差</text>
+
+  
+  <rect x="216" y="260" width="136" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" />
+  <text x="284" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Test set</text>
+  <text x="284" y="302" text-anchor="middle" font-size="11" fill="#64748b">全程隔離不參與調參</text>
+
+  
+  <line x1="352" y1="82" x2="394" y2="82" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="400" y="54" width="166" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="483" y="77" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e3a8a">2. 訓練上限模型</text>
+  <text x="483" y="96" text-anchor="middle" font-size="11" fill="#1e40af">N = 1, 2, ..., N_max</text>
+
+  
+  <path d="M 483 110 L 483 130" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+  <line x1="352" y1="162" x2="394" y2="162" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="400" y="134" width="166" height="56" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="483" y="157" text-anchor="middle" font-size="12.5" font-weight="600" fill="#78350f">3. 逐階段評估誤差</text>
+  <text x="483" y="176" text-anchor="middle" font-size="11" fill="#92400e">計算 MSE / Log-loss</text>
+
+  
+  <line x1="566" y1="162" x2="604" y2="162" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  
+  <rect x="610" y="124" width="180" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+  <text x="700" y="149" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">4. 挑選最佳樹數 N*</text>
+  <text x="700" y="168" text-anchor="middle" font-size="11" fill="#047857">取驗證誤差最低點</text>
+  <text x="700" y="185" text-anchor="middle" font-size="10.5" fill="#047857">（誤差開始回升前停手）</text>
+
+  
+  <path d="M 700 200 L 700 254" fill="none" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-green)" />
+
+  
+  <line x1="352" y1="288" x2="604" y2="288" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+  <text x="478" y="280" text-anchor="middle" font-size="11" fill="#64748b">最後僅使用一次（評估泛化能力）</text>
+
+  
+  <rect x="610" y="260" width="180" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+  <text x="700" y="284" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">5. 定案與最終評估</text>
+  <text x="700" y="302" text-anchor="middle" font-size="11" fill="#166534">輸出模型與真實測試分數</text>
+
+
+</svg>
