@@ -30,14 +30,17 @@ document.addEventListener('click', async (event) => {
   }
 }
 
-// 互動圖：高度跟著內容，不要出現第二條捲軸
+// 互動圖：高度跟著內容，不要出現第二條捲軸。內容較慢畫好或視窗改變大小時，會再調整
 for (const frame of note.querySelectorAll('.interactive-embed iframe')) {
-  const fit = () => {
-    const page = frame.contentDocument?.documentElement
-    if (page) frame.style.height = `${page.querySelector('body').scrollHeight + 24}px`
+  const watch = () => {
+    const body = frame.contentDocument?.body
+    if (!body || frame.contentDocument.URL === 'about:blank') return
+    const fit = () => { frame.style.height = `${body.scrollHeight + 24}px` }
+    new frame.contentWindow.ResizeObserver(fit).observe(body)
+    fit()
   }
-  frame.addEventListener('load', () => { fit(); setTimeout(fit, 800) })
-  if (frame.contentDocument?.URL !== 'about:blank' && frame.contentDocument?.readyState === 'complete') fit()
+  frame.addEventListener('load', watch)
+  if (frame.contentDocument?.readyState === 'complete') watch()
 }
 
 // 流程圖：頁面有用到才載入
