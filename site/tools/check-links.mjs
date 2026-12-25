@@ -1,8 +1,9 @@
 // 檢查 dist 裡的站內連結、圖片、錨點都存在。先執行 npm run build
 import fs from 'node:fs'
 import path from 'node:path'
+import config from '../astro.config.mjs'
 
-const BASE = '/applied-ai-notes'
+const BASE = config.base
 const dist = path.resolve('dist')
 const files = new Set(fs.readdirSync(dist, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
   .map((f) => path.relative(dist, path.join(f.parentPath, f.name)).replaceAll('\\', '/')))

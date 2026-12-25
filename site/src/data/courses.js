@@ -1,6 +1,7 @@
 // 課程清單：自動讀取。專案根目錄裡，有「筆記」子資料夾的就是一門課，資料夾名稱就是課程名稱。
 // 每門課的設定寫在自己的 index.md（沒有也可以，會用預設值）：
 //   開頭的 id：網址代號，上線後不要再改；description：首頁的簡介
+//   unit：首頁「第 1 週」的單位，預設是「週」，可以改成「章」或「單元」
 //   「## 目錄」：左側目錄的分組與各單元標題
 // 練習、測驗、入手技能速查表.md 都可以沒有。
 import fs from 'node:fs'
@@ -41,7 +42,7 @@ function readCourse(dir) {
     .map((d) => d.match(/^W(\d+)$/)?.[1]).filter((week) => week && !listed.has(week))
   if (rest.length) groups.push([groups.length ? '其他單元' : '單元', Object.fromEntries(rest.map((week) => [week, '']))])
 
-  return { id, title: dir, dir, description: field('description') ?? '', groups, excerpts: excerpts[`./excerpts/${id}.js`] }
+  return { id, title: dir, dir, description: field('description') ?? '', unit: field('unit') ?? '週', groups, excerpts: excerpts[`./excerpts/${id}.js`] }
 }
 
 export const COURSES = folders(ROOT).filter((dir) => fs.existsSync(path.join(ROOT, dir, '筆記'))).map(readCourse)

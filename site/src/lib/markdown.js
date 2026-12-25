@@ -10,9 +10,10 @@ import rehypeStringify from 'rehype-stringify'
 import { SKIP, visit } from 'unist-util-visit'
 import katex from 'katex'
 import { createCssVariablesTheme, createHighlighter } from 'shiki'
+import { warn } from './warn.js'
 
 const highlighter = await createHighlighter({
-  langs: ['python'],
+  langs: ['python', 'bash', 'powershell', 'yaml', 'toml', 'json', 'javascript', 'html', 'css', 'sql', 'cpp'],
   themes: [createCssVariablesTheme({ name: 'site', variablePrefix: '--code-' })],
 })
 
@@ -54,7 +55,10 @@ function splitMath(text) {
       math = false
     } else out.push(line)
   }
-  if (fence || math) throw new Error('程式碼區塊或公式沒有結尾')
+  if (fence || math) {
+    warn(`${fence ? '程式碼區塊' : '公式'}沒有結尾，先補在文末`)
+    out.push(fence ?? '$$')
+  }
   return out.join('\n')
 }
 
@@ -111,7 +115,17 @@ function obsidianInline(line) {
   })
 }
 
-export const prepare = (text) => eachTextLine(indentMath(splitMath(text)), obsidianInline)
+// 文字下一行直接接 --- 時當成分隔線，不要把上一行變成標題
+function separateRules(text) {
+  let before = ''
+  return eachTextLine(text, (line) => {
+    const rule = /^ {0,3}(-{3,}|={3,})\s*$/.test(line) && before.trim()
+    before = line
+    return rule ? `\n${line}` : line
+  })
+}
+
+export const prepare = (text) => eachTextLine(separateRules(indentMath(splitMath(text))), obsidianInline)
 
 // ---------- 標題 ----------
 
@@ -186,8 +200,14 @@ const textOf = (node) => node.value ?? (node.children ?? []).map(textOf).join(''
 const isPicture = (node) => isParagraph(node) && node.children.some((c) => c.tagName === 'img') &&
   node.children.every((c) => ['img', 'br', 'em'].includes(c.tagName) || isBlank(c))
 
-function mathHtml(value, displayMode) {
-  return katex.renderToString(value, { displayMode, throwOnError: true, strict: false, macros: { '\\mathbfit': '\\boldsymbol' } })
+export function mathHtml(value, displayMode) {
+  const options = { displayMode, strict: false, macros: { '\\mathbfit': '\\boldsymbol' } }
+  try {
+    return katex.renderToString(value, { ...options, throwOnError: true })
+  } catch (error) {
+    warn(`公式有誤：${value.trim()}（${error.message}）`)
+    return katex.renderToString(value, { ...options, throwOnError: false })
+  }
 }
 
 function codeBlock(node) {
@@ -195,7 +215,7 @@ function codeBlock(node) {
   const lang = (code.properties.className ?? []).join(' ').match(/language-(\S+)/)?.[1]
   const source = textOf(code).replace(/\n$/, '')
   if (lang === 'mermaid') return el('pre', { className: ['mermaid'] }, [text(source)])
-  if (lang !== 'python') return el('pre', { className: ['output'], tabIndex: 0 }, [el('code', {}, [text(source)])])
+  if (!highlighter.getLoadedLanguages().includes(lang)) return el('pre', { className: ['output'], tabIndex: 0 }, [el('code', {}, [text(source)])])
   const pre = highlighter.codeToHast(source, { lang, theme: 'site' }).children[0]
   return el('div', { className: ['code'] }, [
     el('pre', { tabIndex: 0 }, pre.children),
@@ -210,11 +230,12 @@ function callout(node) {
   const match = first.children[0].value.match(/^\s*\[!(\w+)\]([-+]?)\s*/)
   if (!match) return null
   const kind = match[1].toLowerCase()
-  if (!(kind in CALLOUTS)) throw new Error(`不認識的提示框：${match[1]}`)
+  // 沒有列出的類型，用類型名稱當標題
+  const label = CALLOUTS[kind] ?? match[1]
   const cut = first.children.findIndex((c) => c.tagName === 'br')
   const title = first.children.slice(0, cut < 0 ? undefined : cut)
   title[0] = text(title[0].value.slice(match[0].length))
-  if (!title.some((c) => !isBlank(c))) title.splice(0, title.length, ...(CALLOUTS[kind] ? [text(CALLOUTS[kind])] : []))
+  if (!title.some((c) => !isBlank(c))) title.splice(0, title.length, ...(label ? [text(label)] : []))
   const rest = cut < 0 ? [] : first.children.slice(cut + 1)
   while (rest.length && isBlank(rest[0])) rest.shift()
   const body = node.children.flatMap((c) => (c === first ? (rest.length ? [el('p', {}, rest)] : []) : [c]))
@@ -339,7 +360,7 @@ const isHeading = (node) => /^h[1-6]$/.test(node?.tagName ?? '')
 
 /**
  * @param {string} source 去掉 frontmatter 的筆記
- * @param {object} options resolve(target) → {href} 或 null；asset(name) → 網址；imageSize(name) → [寬, 高]；sideBySide：程式碼放左側、講解放右側；excerpts：標題 → 右側摘錄
+ * @param {object} options resolve(target) → {href} 或 null；asset(name) → 網址，找不到是 undefined；imageSize(name) → [寬, 高]，不知道是空陣列；sideBySide：程式碼放左側、講解放右側；excerpts：標題 → 右側摘錄
  */
 export function render(source, { headings, resolve, asset, imageSize, sideBySide = false, excerpts = new Map() }) {
   const index = [...headings]
@@ -367,19 +388,31 @@ export function render(source, { headings, resolve, asset, imageSize, sideBySide
         const link = resolve(decodeURIComponent(href.slice(5)))
         if (link) node.properties = { href: link.href, className: ['wiki'] }
         else { node.tagName = 'span'; node.properties = {} }
+      } else if (/^[^:#]+\.md(#.*)?$/.test(href)) {
+        const link = resolve(decodeURIComponent(href).replace(/^.*\//, '').replace(/\.md(?=#|$)/, ''))
+        if (link) node.properties = { href: link.href, className: ['wiki'] }
+        else { node.tagName = 'span'; node.properties = {} }
       } else if (/^https?:/.test(href)) Object.assign(node.properties, { target: '_blank', rel: 'noopener' })
     }
-    if (node.tagName === 'img' && node.properties.src?.startsWith('embed:')) {
-      const file = decodeURIComponent(node.properties.src.slice(6)).split('/').at(-1)
+    if (node.tagName === 'img' && !/^(https?|data):/.test(node.properties.src ?? '')) {
+      const target = decodeURIComponent((node.properties.src ?? '').replace(/^embed:/, ''))
+      const file = target.split('/').at(-1)
+      const src = asset(file)
+      if (!src) {
+        // ![[筆記]] 改成連結；真的找不到的圖片，顯示檔名
+        const link = /\.\w{2,4}$/.test(file) ? warn(`找不到圖片 ${file}`) : resolve(target)
+        parent.children[i] = link ? el('a', { href: link.href, className: ['wiki'] }, [text(target)]) : text(`（找不到圖片：${file}）`)
+        return SKIP
+      }
       const wanted = Number(node.properties.alt?.match(/^\d+$/)?.[0])
       // 先寫好尺寸，圖片載入時頁面才不會跳動
       const [w, h] = imageSize(file)
       const width = wanted || w
       node.properties = {
-        src: asset(file), alt: wanted ? '' : (node.properties.alt ?? ''), width, height: Math.round((h * width) / w), loading: 'lazy',
+        src, alt: wanted ? '' : (node.properties.alt ?? ''), width, height: w && Math.round((h * width) / w), loading: 'lazy',
       }
     }
-    if (node.tagName === 'iframe') node.properties.src = asset(node.properties.src.split('/').at(-1))
+    if (node.tagName === 'iframe' && !/^https?:/.test(node.properties.src)) node.properties.src = asset(node.properties.src.split('/').at(-1))
     if (node.tagName === 'input' && node.properties.type === 'checkbox') delete node.properties.disabled
   })
   wrap(root)
@@ -419,7 +452,7 @@ export function render(source, { headings, resolve, asset, imageSize, sideBySide
     excerpts.delete(part[0].properties.id)
     const code = excerpt.blocks.map((source) => codeBlock(el('pre', {}, [el('code', { className: ['language-python'] }, [text(source)])])))
     const [head, ...body] = paired
-    if (!body.length) throw new Error(`小節沒有內文，不能放摘錄：${textOf(head)}`)
+    if (!body.length) return paired
     const wide = body.some((n) => n.properties.className?.includes('table'))
     return [head, el('div', { className: ['with-excerpt', wide ? 'stacked' : 'beside'] }, [
       el('div', { className: ['excerpt-text'] }, body),

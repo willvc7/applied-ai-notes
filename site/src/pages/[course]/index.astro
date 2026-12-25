@@ -21,7 +21,7 @@ const summaries = weekSummaries(course)
       <h2>{group.label}</h2>
       {group.weeks.map((w) => (
         <div class="home-week">
-          <h3><span>第 {w.week} 週</span>{w.title}</h3>
+          <h3><span>第 {w.week} {course.unit}</span>{w.title}</h3>
           <div>
             <ul>
               {w.notes.map((n) => (

@@ -38,7 +38,7 @@ const quick = course ? guides(course) : []
         <h2>{group.label}</h2>
         {group.weeks.map((w) => (
           <details open={w.notes.some((n) => n.number === current)}>
-            <summary><span>{w.week}</span>{w.title}</summary>
+            <summary><span>{w.week}</span>{w.title || `第 ${w.week} ${course.unit}`}</summary>
             <ul>
               {w.notes.map((n) => (
                 <li>
