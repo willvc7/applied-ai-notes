@@ -3,9 +3,8 @@ dist/
 .astro/
 __pycache__/
 
-# Obsidian：只保留共用設定
-.obsidian/workspace*.json
-.obsidian/plugins/
+# Obsidian 本機設定
+.obsidian/
 .trash/
 
 # 講義、資料檔不上傳
