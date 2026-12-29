@@ -8,6 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 export const SITE = 'Applied AI Notes'
+export const REPO = 'willvc7/applied-ai-notes'
 
 const ROOT = path.resolve('..')
 const excerpts = import.meta.glob('./excerpts/*.js', { eager: true, import: 'default' })

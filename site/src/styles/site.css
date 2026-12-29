@@ -117,6 +117,9 @@ code { padding: 2px 6px; border-radius: 4px; background: var(--panel); font: 0.8
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 40px; padding: 28px var(--gap) 32px; }
 .intro h2 { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--soft); }
 .description { margin: 0; line-height: 1.85; }
+.notebook { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.notebook a { padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--mint); font-size: 15px; text-decoration: none; }
+.notebook a:hover { background: var(--panel); }
 .chapters { margin-top: 20px; }
 .chapters ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chapters a { display: flex; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); font-size: 15px; text-decoration: none; }

@@ -1,14 +1,22 @@
 ---
 import Unit from '../layouts/Unit.astro'
-import { loadNote } from '../lib/notes.js'
+import { courseHome, loadNote, units } from '../lib/notes.js'
+import { colabUrl, hasNotebook, notebookFile } from '../lib/notebook.js'
 
 const { course, number, tab } = Astro.props
 const { html, chapters, outline, note } = loadNote(course, number, tab)
+const unit = units(course).find((u) => u.number === number)
 ---
 <Unit course={course} number={number} tab={tab} outline={outline} description={note.description}>
   <div class="intro">
     <div>
       <p class="description">{note.description}</p>
+      {tab === 'code' && hasNotebook(unit) && (
+        <p class="notebook">
+          <a href={colabUrl(unit)} target="_blank" rel="noopener">在 Colab 開啟</a>
+          <a href={`${courseHome(course)}notebooks/${notebookFile(unit)}`} download={`${note.name}.ipynb`}>下載 ipynb</a>
+        </p>
+      )}
       {chapters.length > 0 && (
         <section class="chapters" aria-label="影片章節">
           <h2>影片章節</h2>

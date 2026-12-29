@@ -51,7 +51,7 @@ function readFile(file) {
   const [, front = '', body] = source.match(/^(?:---\n([\s\S]*?)\n---\n)?([\s\S]*)$/)
   const field = (name) => front.match(new RegExp(`^${name}: *(.+)$`, 'm'))?.[1].trim().replace(/^(["'])(.*)\1$/, '$2')
   about(path.basename(file, '.md'))
-  return { name: path.basename(file, '.md'), body, description: field('description'), video: field('url'), headings: readHeadings(body) }
+  return { name: path.basename(file, '.md'), body, description: field('description'), video: field('url'), runtime: field('runtime'), headings: readHeadings(body) }
 }
 
 // 練習：檔名有「實作」的是主要練習，同一週的其他筆記是它的附錄；沒有「實作」時，每一篇都是練習

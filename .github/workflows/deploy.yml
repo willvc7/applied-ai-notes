@@ -35,6 +35,40 @@ jobs:
         with:
           path: site/dist
 
+  # 把建置時產生的 ipynb 放到 notebooks 分支，給 Colab 開啟
+  notebooks:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}
+      - name: Update notebooks branch
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          tar -xf "$RUNNER_TEMP/artifact.tar" -C "$RUNNER_TEMP/site"
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          if git ls-remote --exit-code --heads origin notebooks; then
+            git fetch --depth=1 origin notebooks
+            git switch -C notebooks FETCH_HEAD
+          else
+            git switch --orphan notebooks
+          fi
+          git rm -rfq --ignore-unmatch .
+          for dir in "$RUNNER_TEMP"/site/*/notebooks; do
+            course=$(basename "$(dirname "$dir")")
+            mkdir -p "$course"
+            cp "$dir"/*.ipynb "$course"/
+          done
+          git add -A
+          git diff --cached --quiet || git commit -m "Update notebooks"
+          git push origin notebooks
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
