@@ -7,16 +7,29 @@ import { SITE } from '../data/courses.js'
 import { BASE } from '../lib/notes.js'
 
 const { course, title, heading, description, current, tab, outline = [] } = Astro.props
+const fullTitle = title === SITE ? SITE : `${title}｜${SITE}`
+// 404 會出現在任何網址，不指定正式網址
+const canonical = Astro.url.pathname.includes('/404') ? undefined : new URL(Astro.url.pathname, Astro.site).href
 ---
 <!doctype html>
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === SITE ? SITE : `${title}｜${SITE}`}</title>
+    <title>{fullTitle}</title>
     <link rel="icon" type="image/svg+xml" href={`${BASE}/logo.svg`} />
     <link rel="apple-touch-icon" href={`${BASE}/logo.png`} />
     {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    {/* Google Search Console 驗證用，移除後會失去驗證 */}
+    <meta name="google-site-verification" content="l0b-Ww53vzpB08gbgrknFB47ILSaMvNtLap05cg09p4" />
   </head>
   <body>
     <Sidebar course={course} current={current} tab={tab} outline={outline} />

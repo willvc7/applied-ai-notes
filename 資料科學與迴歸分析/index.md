@@ -193,32 +193,6 @@ source:
 
 ---
 
-## W11_機器學習專案實例：迴歸與分類
-
-> [!info]+ 章節摘要
-> 資料分析步驟：
-> 1. 資料處理（取得／切分／檢視／清理）
-> 2. 模型訓練（選擇／調參／驗證解釋）
-> 3. 發佈模型
-> 
-> [[10.1 迴歸實例（實作）]]
-> - **資料**：加州房價 `housing.csv`，20640 筆 × 10 欄，`total_bedrooms` 缺 207 筆、`ocean_proximity` 5 類。
-> - **前處理**：`ColumnTransformer` 兩分支（`num`＝`SimpleImputer(median)`＋`StandardScaler`、`cat`＝`OneHotEncoder`），$8+5=13$ 欄。
-> - **選模**：三模型比交叉驗證 $R^2$——線性 0.645、決策樹 0.647（訓練分數 1.0 是假象）、隨機森林 **0.820**。
-> - **調參與驗證**：`RandomizedSearchCV` 選出 `max_features=6, n_estimators=141`；測試集 $R^2=0.825$。
-> - **解釋與交付**：13 個 `feature_importances_` 中 `median_income` 佔 0.411；前處理＋模型焊成一條 `Pipeline`，`joblib.dump` 成 `final_model_reg.pkl`。
-> 
-> [[10.2 分類實例（實作）]]
-> - **資料**：MNIST 手寫數字 1000 筆，$28\times28=784$ 個像素、值域 0～255、標籤為字串 `'0'`～`'9'`。
-> - **切分**：`train_test_split` 加 `stratify=y` 保住類別比例，切出 700／300。
-> - **選模**：`SGDClassifier(loss='log_loss')` 0.839、`SVC` 0.837、隨機森林 **0.880**（樹模型吃原始像素、免標準化）。
-> - **調參與驗證**：`GridSearchCV` 13 組選出 `bootstrap=False, max_features=8, n_estimators=300`；測試 accuracy **0.8867**。
-> - **解釋與交付**：混淆矩陣對角線歸零看錯誤熱區（8→3 最亮）；784 個重要性 `reshape(28,28)` 成熱圖，亮區集中在中央；`joblib.dump` 成 `final_model_clf.pkl`。
-
-> [!success] [[決策樹與隨機森林調參（實作）]]
-
----
-
 ## W8_決策樹：分類與迴歸
 
 > [!info]+ 章節摘要
@@ -312,6 +286,32 @@ source:
 > - **程式實作**：[[7.6.1 Stacking（實作）]]
 > 	- Iris 分類：RandomForest＋LinearSVC pipeline，blender 用 LogisticRegression，測試 0.974。
 > 	- 糖尿病迴歸：Ridge＋LinearSVR，blender 用 RandomForestRegressor，測試 $R^2=0.263$。
+
+---
+
+## W11_機器學習專案實例：迴歸與分類
+
+> [!info]+ 章節摘要
+> 資料分析步驟：
+> 1. 資料處理（取得／切分／檢視／清理）
+> 2. 模型訓練（選擇／調參／驗證解釋）
+> 3. 發佈模型
+> 
+> [[10.1 迴歸實例（實作）]]
+> - **資料**：加州房價 `housing.csv`，20640 筆 × 10 欄，`total_bedrooms` 缺 207 筆、`ocean_proximity` 5 類。
+> - **前處理**：`ColumnTransformer` 兩分支（`num`＝`SimpleImputer(median)`＋`StandardScaler`、`cat`＝`OneHotEncoder`），$8+5=13$ 欄。
+> - **選模**：三模型比交叉驗證 $R^2$——線性 0.645、決策樹 0.647（訓練分數 1.0 是假象）、隨機森林 **0.820**。
+> - **調參與驗證**：`RandomizedSearchCV` 選出 `max_features=6, n_estimators=141`；測試集 $R^2=0.825$。
+> - **解釋與交付**：13 個 `feature_importances_` 中 `median_income` 佔 0.411；前處理＋模型焊成一條 `Pipeline`，`joblib.dump` 成 `final_model_reg.pkl`。
+> 
+> [[10.2 分類實例（實作）]]
+> - **資料**：MNIST 手寫數字 1000 筆，$28\times28=784$ 個像素、值域 0～255、標籤為字串 `'0'`～`'9'`。
+> - **切分**：`train_test_split` 加 `stratify=y` 保住類別比例，切出 700／300。
+> - **選模**：`SGDClassifier(loss='log_loss')` 0.839、`SVC` 0.837、隨機森林 **0.880**（樹模型吃原始像素、免標準化）。
+> - **調參與驗證**：`GridSearchCV` 13 組選出 `bootstrap=False, max_features=8, n_estimators=300`；測試 accuracy **0.8867**。
+> - **解釋與交付**：混淆矩陣對角線歸零看錯誤熱區（8→3 最亮）；784 個重要性 `reshape(28,28)` 成熱圖，亮區集中在中央；`joblib.dump` 成 `final_model_clf.pkl`。
+
+> [!success] [[決策樹與隨機森林調參（實作）]]
 
 ---
 
