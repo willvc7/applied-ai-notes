@@ -1,6 +1,6 @@
 真實資料 — MNIST 手寫數字 10 分類 — Softmax vs SGD＋Poly 爆炸實驗
 
-> [!check]-　自我檢核
+> [!check]- 自我檢核
 > - [ ] 能說出 `mnist.csv` 規模（1000 筆、784＋1 欄）與像素值域（0–255 灰階、28×28）
 > - [ ] 能寫出 `x = data[:, :784]`、`y = data[:, 784]` 切分，並用 `reshape(28,28) + imshow(binary)` 目檢
 > - [ ] 能解釋前處理為何是 `x/255` 而不是 `StandardScaler`（稀疏性＋量級）
@@ -9,7 +9,7 @@
 > - [ ] 能讀懂兩張 alpha 掃描表，用交叉驗證分數選模，並說出差距小於標準差時不能分高下（12 組學習率設定的全表見 [[W4 完整實驗記錄]]）
 > - [ ] 能算出 Poly degree=2 的欄位數 308504、參數量約 300 萬，並說出準確率提升多少、值不值得
 
-```
+```text
 3.1 二元 Logistic（h→Sigmoid→p̂→ŷ） → 3.2 多元 Softmax（K 套 h_k→Softmax→argmax）
  ├─ LogisticRegression(solver=lbfgs, alpha)：批量精確解，掃 alpha
  ├─ SGDClassifier(loss=log_loss, alpha)：梯度下降解，掃 alpha
@@ -76,6 +76,8 @@ plt.imshow(xi_image, cmap='binary')
 plt.show()
 ```
 
+![[w4.1.png|第 0 筆樣本，手寫數字 5]]
+
 > [!note]- 逐行講解
 > - `reshape(28,28)` 把 784 向量折回正方形；`cmap='binary'` 白底黑字。
 > - 第 0 筆肉眼是 **5**，與 `y[0]=5` 對上，證明欄序沒切錯。這步與 [[加州房價預測（實作）#資料欄位說明|W2 先讀欄位表]] 用意相同：**先確認資料長得像數字，再談模型**。
@@ -113,9 +115,7 @@ print(f"train feature: {X_train.shape} 分布: {np.bincount(y_train)}")
 print(f"test feature: {X_test.shape} 分布: {np.bincount(y_test)}")
 ```
 
-輸出（實測）：
-
-```
+```text
 train feature: (800, 784) 分布: [78 93 79 74 84 74 75 94 69 80]
 test feature: (200, 784) 分布: [19 23 20 19 21 18 19 23 18 20]
 ```
@@ -152,9 +152,7 @@ print("Intercept (b):", soft_reg.intercept_.shape)  # (10,)
 print("Coef (w):", soft_reg.coef_.shape)            # (10, 784)
 ```
 
-輸出（實測）：
-
-```
+```text
 alpha=10000    Train=0.3038 CV=0.2550
 alpha=1000     Train=0.7650 CV=0.7150
 alpha=100      Train=0.8888 CV=0.8325
@@ -199,9 +197,7 @@ for a in alpha_values:
   print(f"a={a:.5f} n_iter_:{soft_sgd.n_iter_:3d} Train={soft_sgd.score(X_train, y_train):.4f} CV={cv:.4f}")
 ```
 
-輸出（實測）：
-
-```
+```text
 a=0.00001 n_iter_:106 Train=1.0000 CV=0.8588
 a=0.00010 n_iter_: 58 Train=1.0000 CV=0.8588
 a=0.00100 n_iter_: 39 Train=0.9962 CV=0.8588
@@ -249,9 +245,7 @@ P_test = poly.transform(X_test)
 print(f"feature: {X_train.shape} → {P_train.shape}")
 ```
 
-輸出（實測）：
-
-```
+```text
 feature: (800, 784) → (800, 308504)
 ```
 
@@ -280,16 +274,14 @@ print('CV   :', cross_val_score(poly_reg, P_train, y_train, cv=5).mean())
 print('Train:', poly_reg.score(P_train, y_train))
 ```
 
-輸出（實測）：
-
-```
+```text
 Intercept (b): (10,)
 Coef (w): (10, 308504)
 CV   : 0.9062
 Train: 1.0000
 ```
 
->[!tip] 數據解讀
+> [!tip] 數據解讀
 >- 5 折驗證準確率從 0.8700 提升到 **0.9062**，代表平方項與交叉項抓到了線性模型抓不到的特徵。
 >- 訓練分數兩邊都是 1.0，所以只看訓練分數完全看不出差別。
 
@@ -315,15 +307,13 @@ print('CV   :', cross_val_score(poly_sgd, P_train, y_train, cv=5).mean())
 print('Train:', poly_sgd.score(P_train, y_train))
 ```
 
-輸出（實測）：
-
-```
+```text
 n_iter_: 75
 CV   : 0.9187
 Train: 1.0000
 ```
 
->[!tip] 數據解讀
+> [!tip] 數據解讀
 >- 驗證準確率是 0.9187，沒有 Poly 時是 0.8588，提升約 0.06，和 lbfgs 一樣有受益。
 >- 兩種解法加上 Poly 後分數相近（0.9062 與 0.9187），差距小於標準差，不能說誰比較好。
 
@@ -341,7 +331,7 @@ for name, model, X_te in [
     print(name, model.score(X_te, y_test))
 ```
 
-```
+```text
 lbfgs 0.85
 lbfgs + Poly 0.875
 ```

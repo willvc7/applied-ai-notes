@@ -71,7 +71,7 @@ source:
 > - **程式實作**：[[2.1.2.1 梯度下降法（實作）]]
 > 	- 操作 `SGDRegressor` 處理迴歸任務。
 
->[!success] [[加州房價預測（實作）]]
+> [!success] [[加州房價預測（實作）]]
 
 ---
 
@@ -95,7 +95,7 @@ source:
 > 	- 比較 Ridge/Lasso/ElasticNet 與 `SGDRegressor` 的效能表現。
 > 	- 運用 `.score()` 進行模型評分。
 
->[!success] [[多項式與正則化大掃描（實作）]]、[[W3 完整實驗記錄]]
+> [!success] [[多項式與正則化大掃描（實作）]]、[[W3 完整實驗記錄]]
 
 ---
 
@@ -116,7 +116,7 @@ source:
 > 	- 以 Iris 三分類任務為例，比較 `multinomial` 與 `SGDClassifier` 的表現。
 > 	- 畫出三區圖的決策界線。
 
->[!success] [[MNIST手寫數字辨識（實作）]]、[[W4 完整實驗記錄]]
+> [!success] [[MNIST手寫數字辨識（實作）]]、[[W4 完整實驗記錄]]
 
 ---
 
@@ -215,7 +215,7 @@ source:
 > - **調參與驗證**：`GridSearchCV` 13 組選出 `bootstrap=False, max_features=8, n_estimators=300`；測試 accuracy **0.8867**。
 > - **解釋與交付**：混淆矩陣對角線歸零看錯誤熱區（8→3 最亮）；784 個重要性 `reshape(28,28)` 成熱圖，亮區集中在中央；`joblib.dump` 成 `final_model_clf.pkl`。
 
->[!success] [[決策樹與隨機森林調參（實作）]]
+> [!success] [[決策樹與隨機森林調參（實作）]]
 
 ---
 
@@ -275,7 +275,7 @@ source:
 > 	- `RandomForestClassifier(n_estimators=500, max_leaf_nodes=16)`：訓練 0.957、OOB 0.909、測試 0.88。
 > 	- 迴歸 U 形資料 $R^2$：訓練 0.942、OOB 0.875、測試 0.916；單一特徵使 `feature_importances_` 必為 `[1.]`。
 
->[!success] [[加州房價完整流程（實作）]]
+> [!success] [[加州房價完整流程（實作）]]
 
 ---
 
@@ -384,7 +384,7 @@ source:
 > 	- `make_moons(1000, noise=0.05)`，`DBSCAN(eps=0.07, min_samples=5)`：2 群、9 個異常、948 個核心點。
 > 	- 沒有 `predict`，改用核心點訓練 `Pipeline(StandardScaler, SVC(poly, degree=3))` 補預測。
 
->[!success] [[降維前後比較（實作）]]
+> [!success] [[降維前後比較（實作）]]
 
 ---
 

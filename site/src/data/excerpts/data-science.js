@@ -2,7 +2,7 @@
 // 格式：'觀念編號': { '觀念小節標題': [['實作小節標題', 第幾段程式碼, …], …] }
 // 程式碼直接取自實作筆記，標題改名或段落不見時，會提醒並略過那一段。檔名要和課程的 id 相同。
 export default {
-  '2.1.1': { '正規方程': [['3.  LSM 模型訓練（Model Training）', 1]] },
+  '2.1.1': { '正規方程': [['3. LSM 模型訓練（Model Training）', 1]] },
   '2.1.2': {
     '特徵縮放（Feature Scaling）': [['2. 特徵標準化（Feature Scaling）', 1]],
     '隨機梯度下降（Stochastic GD）': [['3. SGD 模型訓練（Model Training）', 1]],
@@ -39,7 +39,7 @@ export default {
     '核技巧（Kernel Trick）': [["3. SVC(kernel='poly')：kernel trick 上場", 1]],
   },
   '5.3': {
-    '$\\epsilon$（epsilon）': [['1. 使用 LinearSVR()', 1]],
+    '$\\epsilon$（epsilon）': [['1. LinearSVR()', 1]],
     '非線性支持向量迴歸（Nonlinear SVM Regression）': [["4. SVR(kernel='rbf')", 1]],
   },
   '5.4': {
@@ -48,16 +48,16 @@ export default {
   },
   '6.1': {
     '實例演示': [['1. DecisionTreeClassifier()', 1]],
-    '特徵重要性（Feature Importance）': [['4.1 特徵重要性', 1]],
+    '特徵重要性（Feature Importance）': [['4.1 Feature importances', 1]],
   },
   '6.2': { 'Mean Squared Error（MSE）': [['1. DecisionTreeRegressor()', 1]] },
   '7.1': {
     'Hard Voting Classifier': [['2. Hard Voting Classifier', 2]],
     'Soft Voting Classifier': [['4. Soft Voting Classifier', 1]],
-    'Ensemble for Regression': [['2. VotingRegressor', 2]],
+    'Ensemble for Regression': [['2. VotingRegressor()', 2]],
   },
   '7.2': {
-    '運作機制': [['3. BaggingClassifier', 1]],
+    '運作機制': [['3. BaggingClassifier()', 1]],
     'Out-of-Bag Evaluation（袋外評估）': [['4. OOB score', 1]],
   },
   '7.3': {
@@ -76,7 +76,7 @@ export default {
   },
   '8.2': {
     '解釋變異比（Explained variance ratio）': [['2.1 fit_transform', 1], ['2.2 降維結果', 2]],
-    '重建（Reconstruction）': [['2.3. Reconstruction', 1]],
+    '重建（Reconstruction）': [['2.3 Reconstruction', 1]],
   },
   '8.3': {
     'Kernel trick': [['2.1 fit_transform', 1]],
@@ -89,7 +89,7 @@ export default {
     '目標函數：Inertia': [['2. KMeans 分析', 2]],
     '方法一：Inertia（搭配肘部法）': [['5. Select k（Inertia）', 1]],
     '方法二：Silhouette（輪廓係數）': [['6.2 整批的輪廓分數', 1]],
-    '其他 K-means': [['4. MiniBatchKMeans', 1]],
+    '其他 K-means': [['4. MiniBatchKMeans()', 1]],
     'Hard clustering 與 Soft clustering': [['2.1 Hard prediction：`predict()`', 1], ['2.2 Soft prediction：`transform()`', 1]],
   },
   '9.3': {
