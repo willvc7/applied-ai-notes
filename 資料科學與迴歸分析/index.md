@@ -41,7 +41,7 @@ source:
 
 > [!info]+ 章節摘要
  > [[1.1 AI與機器學習]]
-> - **核心本質**：機器學習是「從資料中學習並生成模型以進行預測」的過程。
+> - **核心本質**：機器學習是「從資料中學習並產生模型以進行預測」的過程。
 > - **三大任務**：涵蓋迴歸（**Regressor**）、分類（**Classifier**）、分群（**Clusterer**）。
 > - **基本組成**：掌握特徵（**Feature**）、標籤（**Label**）、樣本（**Sample**）的資料結構。
 > 
@@ -107,14 +107,14 @@ source:
 > - **最佳化與評估**：掌握其梯度公式 $\frac{1}{m} X^T (\hat{p} - y)$、決策界線（$h = 0$）、準確率（Accuracy）評估指標。
 > - **程式實作**：[[3.1.1 Logistic Regression（實作）]]
 > 	- 以 Iris 資料集進行二元分類，對比 `LogisticRegression` 與 `SGDClassifier(loss='log_loss')`。
-> 	- 繪製一維點與二維線的決策界線圖。
+> 	- 畫出一維點與二維線的決策界線。
 > 
 > [[3.2 Softmax Regression]]
 > - **多元擴展**：將二元分類推廣至 $K \ge 2$ 的多元分類場景。
-> - **核心機制**：透過分數計算 $h_k = x^T \theta^k$、Softmax 歸一化、one-hot 編碼交叉熵、逐類梯度、`argmax` 判類機制完成預測。
+> - **核心機制**：透過分數計算 $h_k = x^T \theta^k$、Softmax 正規化、one-hot 編碼交叉熵、逐類梯度、`argmax` 判類機制完成預測。
 > - **程式實作**：[[3.2.1 Softmax Regression（實作）]]
 > 	- 以 Iris 三分類任務為例，比較 `multinomial` 與 `SGDClassifier` 的表現。
-> 	- 繪製三區圖的決策界線圖。
+> 	- 畫出三區圖的決策界線。
 
 >[!success] [[MNIST手寫數字辨識（實作）]]、[[W4 完整實驗記錄]]
 
@@ -135,7 +135,7 @@ source:
 > - **過擬合診斷**：訓練分數高、測試分數低是過擬合，欠擬合則兩邊都差。
 > 
 > [[4.2 交叉驗證]]
-> - **K-fold**：把訓練資料摺成 K 份輪流驗證，用平均分數在訓練階段就抓出過擬合。
+> - **K-fold**：把訓練資料分成 K 份輪流驗證，用平均分數在訓練階段就抓出過擬合。
 > - **重訓**：選完模型後用全部訓練資料重新配適一次。
 > 
 > [[4.3 超參數調整]]
@@ -151,7 +151,7 @@ source:
 
 > [!info]+ 章節摘要
 > [[5.1 線性SVM]]
-> - **核心幾何**：在兩類之間找一條最寬的間隔，只有壓在邊界上的支援向量決定模型。
+> - **核心幾何**：在兩類之間找一條最寬的間隔，只有壓在邊界上的支持向量決定模型。
 > - **關鍵函數**：決策函數 $h=\mathbf{w}^T\mathbf{x}+b$、邊界 $h=0$、間隔 $h=\pm1$。
 > - **軟間隔**：以 $C$ 與 Hinge Loss 容忍誤分，$C$ 越大越不容許犯錯。
 > - **程式實作**：[[5.1.1 線性SVM（實作）]]
@@ -211,7 +211,7 @@ source:
 > [[10.2 分類實例（實作）]]
 > - **資料**：MNIST 手寫數字 1000 筆，$28\times28=784$ 個像素、值域 0～255、標籤為字串 `'0'`～`'9'`。
 > - **切分**：`train_test_split` 加 `stratify=y` 保住類別比例，切出 700／300。
-> - **選模**：`SGDClassifier(loss='log_loss')` 0.850、`SVC` 0.856、隨機森林 **0.880**（樹模型吃原始像素、免標準化）。
+> - **選模**：`SGDClassifier(loss='log_loss')` 0.839、`SVC` 0.837、隨機森林 **0.880**（樹模型吃原始像素、免標準化）。
 > - **調參與驗證**：`GridSearchCV` 13 組選出 `bootstrap=False, max_features=8, n_estimators=300`；測試 accuracy **0.8867**。
 > - **解釋與交付**：混淆矩陣對角線歸零看錯誤熱區（8→3 最亮）；784 個重要性 `reshape(28,28)` 成熱圖，亮區集中在中央；`joblib.dump` 成 `final_model_clf.pkl`。
 
@@ -228,7 +228,7 @@ source:
 > - **模型體質**：CART 二元樹、貪婪切分、特徵不需標準化；邊界為直角且對資料敏感。
 > - **程式實作**：[[6.1.1 決策樹分類（實作）]]
 > 	- 以 `DecisionTreeClassifier(max_depth=2)` 配適 Iris，用 `plot_tree` 畫樹、`predict_proba` 讀葉節點比例。
-> 	- 以網格預測畫出直角決策邊界。
+> 	- 以網格預測畫出直角決策界線。
 > 
 > [[6.2 決策樹迴歸]]
 > - **預測邏輯**：葉節點輸出葉內 $y$ 平均，模型是階梯函數。
@@ -265,7 +265,7 @@ source:
 > - **OOB**：每棵樹漏掉的樣本可當免費驗證集，$\text{OOB Score}=\frac{1}{K}\sum_i\text{score}_i$；前提是 `bootstrap=True`。
 > - **程式實作**：[[7.2.1 Bagging（實作）]]
 > 	- 單棵樹訓練 1.0、測試 0.808；500 棵 Bagging 變 0.941／0.896，OOB 0.909。
-> 	- 決策邊界從鋸齒半島變成較平滑的直角階梯。
+> 	- 決策界線從鋸齒半島變成較平滑的直角階梯。
 >
 > [[7.3 隨機森林]]
 > - **與 Bagging 的差別**：樣本隨機之外，**每個節點再抽一次特徵**，樹與樹更不相關。
@@ -295,13 +295,13 @@ source:
 > 	- `AdaBoostRegressor` 200 棵 depth-3 樹：訓練 0.900、測試 0.902。
 >
 > [[7.5 Gradient Boosting]]
-> - **殘差學習**：$y^{(t+1)}=y^{(t)}-\hat y^{(t)}$，下一棵樹專學上一輪留下的殘差。
-> - **預測**：$\hat y=\sum_{t=1}^{N}\hat y^{(t)}$，把每棵樹的輸出加起來。
+> - **殘差學習**：$y^{(t+1)}=y^{(t)}-\eta\,\hat y^{(t)}$，下一棵樹專學上一輪留下的殘差。
+> - **預測**：$\hat y=\sum_{t=1}^{N}\eta\,\hat y^{(t)}$，把每棵樹的輸出乘上學習率後加起來。
 > - **N 的兩難**：$N$ 太少欠擬合、$N$ 太多過擬合；用 validation MSE 最小處做 early stopping。
 > - **XGBoost**：Extreme Gradient Boosting，加入正則化控制過擬合。
 > - **程式實作**：[[7.5.1 Gradient Boosting（實作）]]
-> 	- 迴歸 20 棵樹測試 0.862；early stopping 選 80 棵，測試 0.918。
-> 	- 分類 1000 棵樹訓練 1.0、測試 0.856；early stopping 選 46 棵，測試 0.888。
+> 	- 迴歸 20 棵樹測試 0.862；early stopping 選 92 棵，測試 0.916。
+> 	- 分類 1000 棵樹訓練 1.0、測試 0.856；early stopping 選 19 棵，測試 0.872。
 >
 > [[7.6 Stacking]]
 > - **Stacking**：用一個 blender 學會「怎麼投票」，而不是固定多數決或平均。
@@ -336,7 +336,7 @@ source:
 > - **核心**：先升維再線性投影，對原空間就是非線性投影；kernel trick 免去顯式升維。
 > - **重建**：非線性只能求近似 **pre-image** $x^{\#}$，與原始資料差很多。
 > - **選 kernel**：
-> 	- supervised 看下游 accuracy（RBF 0.045 → 0.913）
+> 	- supervised 看下游 accuracy（RBF 0.045 → 訓練分數 0.913）
 > 	- unsupervised 看 pre-image error（29.74）。
 > - **程式實作**：[[8.3.1 Kernel PCA（實作）]]
 > 	- swiss roll 1000 筆，Pipeline＋`GridSearchCV` 選出 `rbf`、$\gamma=0.045$，CV accuracy 0.903。
@@ -373,7 +373,7 @@ source:
 > - **罩門**：大小不同、密度不同、非球形；特徵必須標準化。
 > - **Hard / Soft**：`predict` 給群號，`transform` 給距離，soft 特徵可當非線性降維。
 > - **程式實作**：[[9.2.1 K-means（實作）]]
-> 	- `make_blobs` 生成 2000 筆三群，`KMeans(n_clusters=3, n_init=10)`：Inertia 356.96。
+> 	- `make_blobs` 產生 2000 筆三群，`KMeans(n_clusters=3, n_init=10)`：Inertia 356.96。
 > 	- 肘部法與 Silhouette 都指向 $k=3$（0.6274）；畫出每群輪廓係數橫條圖。
 > 
 > [[9.3 DBSCAN]]
@@ -394,7 +394,7 @@ source:
 > [[9.4 Gaussian mixtures]]
 > - **生成模型**：$z_i\sim\text{Categorical}(\pi_1,\dots,\pi_k)$ 先抽群，$x_i\mid z_i=k\sim N(\mu_k,\Sigma_k)$ 再從該群抽點。
 > - **概似函數**：$p(x_i)=\sum_k\pi_k N(x_i\mid\mu_k,\Sigma_k)$，$L=\prod_i p(x_i)$；目標是最大化 $L$。
-> - **EM**：E 步算每筆樣本屬於每群的責任 $\gamma_{ik}$，M 步用責任加權重估 $\pi,\mu,\Sigma$，迭代到收斂；只保證局部最佳，要跑 `n_init`。
+> - **EM**：E 步算每筆樣本屬於每群的責任 $\gamma_{ik}$，M 步用責任加權重估 $\pi,\mu,\Sigma$，疊代到收斂；只保證局部最佳，要跑 `n_init`。
 > - **Covariance type**：full／tied／diag／spherical，參數由多到少；講義示範只有 full 貼得住斜橢圓。
 > - **選 $k$**：BIC $=p\ln m-2\ln\hat L$、AIC $=2p-2\ln\hat L$，越小越好；likelihood 隨 $k$ 單調上升，不能單看它。
 > - **異常偵測**：`score_samples` 是 log 密度，低密度點可視為 anomaly（講義取 4% 百分位）。

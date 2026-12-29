@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+import { SITE } from '../data/courses.js'
+import { BASE } from '../lib/notes.js'
+---
+<Base title="找不到頁面" heading="找不到頁面" description="這個網址沒有內容">
+  <section class="missing">
+    <p>這個網址沒有內容，可能是筆記改了名稱或編號。</p>
+    <p><a href={`${BASE}/`}>回到 {SITE} 首頁</a></p>
+  </section>
+</Base>
+<style>
+  .missing { padding: 24px var(--gap); }
+  .missing a { color: var(--mint); }
+</style>

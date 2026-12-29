@@ -404,12 +404,14 @@ export function render(source, { headings, resolve, asset, imageSize, sideBySide
         parent.children[i] = link ? el('a', { href: link.href, className: ['wiki'] }, [text(target)]) : text(`（找不到圖片：${file}）`)
         return SKIP
       }
-      const wanted = Number(node.properties.alt?.match(/^\d+$/)?.[0])
+      // ![[圖.png|替代文字|寬度]]：兩者都可以省略
+      const labels = (node.properties.alt ?? '').split('|')
+      const wanted = /^\d+$/.test(labels.at(-1)) ? Number(labels.pop()) : undefined
       // 先寫好尺寸，圖片載入時頁面才不會跳動
       const [w, h] = imageSize(file)
       const width = wanted || w
       node.properties = {
-        src, alt: wanted ? '' : (node.properties.alt ?? ''), width, height: w && Math.round((h * width) / w), loading: 'lazy',
+        src, alt: labels.join('|'), width, height: w && Math.round((h * width) / w), loading: 'lazy',
       }
     }
     if (node.tagName === 'iframe' && !/^https?:/.test(node.properties.src)) node.properties.src = asset(node.properties.src.split('/').at(-1))

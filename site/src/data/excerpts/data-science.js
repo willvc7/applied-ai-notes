@@ -18,7 +18,7 @@ export default {
   },
   '3.1': {
     '核心概念': [['1.2 LogisticRegression()', 1]],
-    '判斷函數（Threshold）': [['1.4 Decision Boundary', 1]],
+    '判斷函數（Threshold）': [['1.4 Decision boundary', 1]],
     '最佳化：梯度下降法': [['1.3 SGDClassifier()', 1]],
   },
   '3.2': { '核心概念': [['1.2 LogisticRegression()', 1]] },
@@ -30,7 +30,7 @@ export default {
   },
   '4.3': {
     '網格搜尋（Grid Search）': [['設定超參數網格', 1], ['執行 GridSearchCV 訓練', 1]],
-    '隨機搜尋（Random Search）': [['設定隨機搜尋參數分佈', 1], ['執行 RandomizedSearchCV 訓練', 1]],
+    '隨機搜尋（Random Search）': [['設定隨機搜尋參數分布', 1], ['執行 RandomizedSearchCV 訓練', 1]],
   },
   '5.1': { '損失函數': [['1.1 LinearSVC()', 1]] },
   '5.2': {
@@ -62,7 +62,7 @@ export default {
   },
   '7.3': {
     '隨機森林多了什麼？': [['1.3 RandomForestClassifier()', 1]],
-    '特徵重要性': [['1.4 Feature Importances', 1]],
+    '特徵重要性': [['1.4 Feature importances', 1]],
     'Extra Trees（Extremely Randomized Trees）': [['2. ExtraTreesClassifier()', 1]],
   },
   '7.4': { '核心機制': [['1.3 AdaBoostClassifier()', 1]] },

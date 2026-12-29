@@ -13,7 +13,7 @@
   </defs>
 
   <rect x="0" y="0" width="780" height="330" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
-  <text x="24" y="32" class="title">Ensemble for Regression（回歸集成：連續數值平均 / 加權平均）</text>
+  <text x="24" y="32" class="title">Ensemble for Regression（迴歸集成：連續數值平均 / 加權平均）</text>
 
   
   <rect x="24" y="125" width="100" height="70" rx="8" fill="#e2e8f0" stroke="#94a3b8" />

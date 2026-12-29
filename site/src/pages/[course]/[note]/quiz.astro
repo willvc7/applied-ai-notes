@@ -7,9 +7,10 @@ export const getStaticPaths = () => paths('note', (u) => u.quiz)
 
 const { note } = Astro.params
 const course = findCourse(Astro.params.course)
-const questions = loadQuiz(course, units(course).find((u) => u.number === note).quiz)
+const unit = units(course).find((u) => u.number === note)
+const questions = loadQuiz(course, unit.quiz)
 ---
-<Unit course={course} number={note} tab="quiz">
+<Unit course={course} number={note} tab="quiz" description={`${unit.title}的概念填空測驗，共 ${questions.length} 題，附重點說明。`}>
   <button slot="action" type="button" id="all">全部對答案</button>
       <ol class="quiz">
         {questions.map((question, q) => {
