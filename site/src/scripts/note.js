@@ -58,6 +58,13 @@ async function drawDiagrams(root) {
     },
   })
   await mermaid.run({ nodes: diagrams })
+  // 很寬的圖在手機上縮到整張會看不清楚：最多縮到 70%，改成左右捲動，先停在中間
+  for (const box of diagrams) {
+    const svg = box.querySelector('svg')
+    if (!(svg?.viewBox.baseVal?.width > 700)) continue
+    svg.style.minWidth = `${svg.viewBox.baseVal.width * 0.7}px`
+    box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2
+  }
 }
 drawDiagrams(note)
 

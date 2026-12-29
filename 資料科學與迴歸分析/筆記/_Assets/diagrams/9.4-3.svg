@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 245" width="680" height="245" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-note" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <rect width="680" height="245" fill="#ffffff" rx="8" />
+  <text x="90" y="28" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">full</text>
+  <rect x="15" y="42" width="150" height="155" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <ellipse cx="65.0" cy="88.0" rx="34.0" ry="13.0" transform="rotate(-40.0 65.0 88.0)" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+  <circle cx="65.0" cy="88.0" r="3" fill="#2563eb" />
+  <ellipse cx="118.0" cy="126.0" rx="30.0" ry="11.0" transform="rotate(35.0 118.0 126.0)" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" />
+  <circle cx="118.0" cy="126.0" r="3" fill="#16a34a" />
+  <ellipse cx="68.0" cy="160.0" rx="26.0" ry="20.0" transform="rotate(0.0 68.0 160.0)" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
+  <circle cx="68.0" cy="160.0" r="3" fill="#ea580c" />
+  <text x="90" y="222" font-size="14" fill="#334155" text-anchor="middle">各自旋轉、拉長</text>
+  <text x="257" y="28" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">tied</text>
+  <rect x="182" y="42" width="150" height="155" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <ellipse cx="229.0" cy="90.0" rx="30.0" ry="12.0" transform="rotate(-35.0 229.0 90.0)" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+  <circle cx="229.0" cy="90.0" r="3" fill="#2563eb" />
+  <ellipse cx="285.0" cy="123.0" rx="30.0" ry="12.0" transform="rotate(-35.0 285.0 123.0)" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" />
+  <circle cx="285.0" cy="123.0" r="3" fill="#16a34a" />
+  <ellipse cx="237.0" cy="163.0" rx="30.0" ry="12.0" transform="rotate(-35.0 237.0 163.0)" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
+  <circle cx="237.0" cy="163.0" r="3" fill="#ea580c" />
+  <text x="257" y="222" font-size="14" fill="#334155" text-anchor="middle">共用同一個形狀</text>
+  <text x="424" y="28" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">diag</text>
+  <rect x="349" y="42" width="150" height="155" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <ellipse cx="396.0" cy="88.0" rx="30.0" ry="12.0" transform="rotate(0.0 396.0 88.0)" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+  <circle cx="396.0" cy="88.0" r="3" fill="#2563eb" />
+  <ellipse cx="454.0" cy="120.0" rx="12.0" ry="34.0" transform="rotate(0.0 454.0 120.0)" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" />
+  <circle cx="454.0" cy="120.0" r="3" fill="#16a34a" />
+  <ellipse cx="402.0" cy="163.0" rx="24.0" ry="17.0" transform="rotate(0.0 402.0 163.0)" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
+  <circle cx="402.0" cy="163.0" r="3" fill="#ea580c" />
+  <text x="424" y="222" font-size="14" fill="#334155" text-anchor="middle">只能沿座標軸拉長</text>
+  <text x="591" y="28" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">spherical</text>
+  <rect x="516" y="42" width="150" height="155" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <ellipse cx="563.0" cy="90.0" rx="24.0" ry="24.0" transform="rotate(0.0 563.0 90.0)" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+  <circle cx="563.0" cy="90.0" r="3" fill="#2563eb" />
+  <ellipse cx="621.0" cy="126.0" rx="16.0" ry="16.0" transform="rotate(0.0 621.0 126.0)" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" />
+  <circle cx="621.0" cy="126.0" r="3" fill="#16a34a" />
+  <ellipse cx="571.0" cy="160.0" rx="20.0" ry="20.0" transform="rotate(0.0 571.0 160.0)" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
+  <circle cx="571.0" cy="160.0" r="3" fill="#ea580c" />
+  <text x="591" y="222" font-size="14" fill="#334155" text-anchor="middle">只能是正圓</text>
+</svg>

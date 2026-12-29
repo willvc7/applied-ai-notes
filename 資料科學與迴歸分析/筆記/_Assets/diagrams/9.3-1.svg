@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" width="680" height="270" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-note" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <rect width="680" height="270" fill="#ffffff" rx="8" />
+  <circle cx="230.0" cy="135.0" r="90.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <circle cx="190.0" cy="95.0" r="5.5" fill="#2563eb" />
+  <circle cx="265.0" cy="85.0" r="5.5" fill="#2563eb" />
+  <circle cx="200.0" cy="180.0" r="5.5" fill="#2563eb" />
+  <circle cx="280.0" cy="165.0" r="5.5" fill="#2563eb" />
+  <circle cx="245.0" cy="190.0" r="5.5" fill="#2563eb" />
+  <circle cx="90.0" cy="60.0" r="5.5" fill="#94a3b8" />
+  <circle cx="110.0" cy="190.0" r="5.5" fill="#94a3b8" />
+  <circle cx="355.0" cy="75.0" r="5.5" fill="#94a3b8" />
+  <circle cx="375.0" cy="200.0" r="5.5" fill="#94a3b8" />
+  <circle cx="330.0" cy="235.0" r="5.5" fill="#94a3b8" />
+  <circle cx="140.0" cy="30.0" r="5.5" fill="#94a3b8" />
+  <line x1="230.0" y1="135.0" x2="317.0" y2="135.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-note)" />
+  <text x="278" y="127" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="bold">ε</text>
+  <path d="M 224.0 129.0 L 236.0 141.0 M 224.0 141.0 L 236.0 129.0" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+  <text x="214" y="141" font-size="16" fill="#1e293b" text-anchor="end" font-weight="bold">xᵢ</text>
+  <circle cx="435.0" cy="105.0" r="5.5" fill="#2563eb" />
+  <text x="450" y="110" font-size="14" fill="#1e293b" text-anchor="start">圓內（含邊界）的點，都是</text>
+  <text x="450" y="132" font-size="14" fill="#1e293b" text-anchor="start" font-weight="bold">xᵢ 的 ε-neighborhood</text>
+  <circle cx="435.0" cy="170.0" r="5.5" fill="#94a3b8" />
+  <text x="450" y="175" font-size="14" fill="#1e293b" text-anchor="start">圓外的點不算</text>
+</svg>

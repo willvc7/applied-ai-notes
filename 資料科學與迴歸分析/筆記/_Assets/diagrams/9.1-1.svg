@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-note" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <rect width="680" height="250" fill="#ffffff" rx="8" />
+  <text x="170" y="28" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">監督式（有 y）</text>
+  <rect x="15" y="42" width="310" height="160" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <circle cx="118.9" cy="69.5" r="4.5" fill="#2563eb" />
+  <circle cx="97.1" cy="86.5" r="4.5" fill="#2563eb" />
+  <circle cx="82.3" cy="91.8" r="4.5" fill="#2563eb" />
+  <circle cx="61.1" cy="91.5" r="4.5" fill="#2563eb" />
+  <circle cx="75.3" cy="120.5" r="4.5" fill="#2563eb" />
+  <circle cx="93.8" cy="89.7" r="4.5" fill="#2563eb" />
+  <circle cx="85.2" cy="85.0" r="4.5" fill="#2563eb" />
+  <circle cx="72.1" cy="89.1" r="4.5" fill="#2563eb" />
+  <circle cx="98.2" cy="91.4" r="4.5" fill="#2563eb" />
+  <path d="M 196.3 141.0 L 202.3 151.8 L 190.3 151.8 z" fill="#16a34a" />
+  <path d="M 180.4 167.2 L 186.4 178.0 L 174.4 178.0 z" fill="#16a34a" />
+  <path d="M 189.3 136.4 L 195.3 147.2 L 183.3 147.2 z" fill="#16a34a" />
+  <path d="M 176.9 152.1 L 182.9 162.9 L 170.9 162.9 z" fill="#16a34a" />
+  <path d="M 208.9 140.0 L 214.9 150.8 L 202.9 150.8 z" fill="#16a34a" />
+  <path d="M 175.9 159.0 L 181.9 169.8 L 169.9 169.8 z" fill="#16a34a" />
+  <path d="M 164.9 139.6 L 170.9 150.4 L 158.9 150.4 z" fill="#16a34a" />
+  <path d="M 195.0 152.7 L 201.0 163.5 L 189.0 163.5 z" fill="#16a34a" />
+  <path d="M 181.6 154.1 L 187.6 164.9 L 175.6 164.9 z" fill="#16a34a" />
+  <rect x="221.6" y="95.8" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="234.2" y="55.5" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="255.2" y="91.0" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="242.9" y="64.4" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="250.9" y="79.7" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="274.4" y="91.7" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="253.8" y="97.2" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="247.0" y="66.6" width="9.0" height="9.0" fill="#ea580c" />
+  <rect x="260.4" y="89.2" width="9.0" height="9.0" fill="#ea580c" />
+  <text x="170" y="230" font-size="14" fill="#334155" text-anchor="middle">y 已知，學的是邊界</text>
+  <text x="510" y="28" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">非監督式（只有 x）</text>
+  <rect x="355" y="42" width="310" height="160" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <circle cx="458.9" cy="69.5" r="4.5" fill="#94a3b8" />
+  <circle cx="437.1" cy="86.5" r="4.5" fill="#94a3b8" />
+  <circle cx="422.3" cy="91.8" r="4.5" fill="#94a3b8" />
+  <circle cx="401.1" cy="91.5" r="4.5" fill="#94a3b8" />
+  <circle cx="415.3" cy="120.5" r="4.5" fill="#94a3b8" />
+  <circle cx="433.8" cy="89.7" r="4.5" fill="#94a3b8" />
+  <circle cx="425.2" cy="85.0" r="4.5" fill="#94a3b8" />
+  <circle cx="412.1" cy="89.1" r="4.5" fill="#94a3b8" />
+  <circle cx="438.2" cy="91.4" r="4.5" fill="#94a3b8" />
+  <circle cx="536.3" cy="147.0" r="4.5" fill="#94a3b8" />
+  <circle cx="520.4" cy="173.2" r="4.5" fill="#94a3b8" />
+  <circle cx="529.3" cy="142.4" r="4.5" fill="#94a3b8" />
+  <circle cx="516.9" cy="158.1" r="4.5" fill="#94a3b8" />
+  <circle cx="548.9" cy="146.0" r="4.5" fill="#94a3b8" />
+  <circle cx="515.9" cy="165.0" r="4.5" fill="#94a3b8" />
+  <circle cx="504.9" cy="145.6" r="4.5" fill="#94a3b8" />
+  <circle cx="535.0" cy="158.7" r="4.5" fill="#94a3b8" />
+  <circle cx="521.6" cy="160.1" r="4.5" fill="#94a3b8" />
+  <circle cx="566.1" cy="100.3" r="4.5" fill="#94a3b8" />
+  <circle cx="578.7" cy="60.0" r="4.5" fill="#94a3b8" />
+  <circle cx="599.7" cy="95.5" r="4.5" fill="#94a3b8" />
+  <circle cx="587.4" cy="68.9" r="4.5" fill="#94a3b8" />
+  <circle cx="595.4" cy="84.2" r="4.5" fill="#94a3b8" />
+  <circle cx="618.9" cy="96.2" r="4.5" fill="#94a3b8" />
+  <circle cx="598.3" cy="101.7" r="4.5" fill="#94a3b8" />
+  <circle cx="591.5" cy="71.1" r="4.5" fill="#94a3b8" />
+  <circle cx="604.9" cy="93.7" r="4.5" fill="#94a3b8" />
+  <text x="510" y="230" font-size="14" fill="#334155" text-anchor="middle">y 未知，學的是「誰跟誰像」</text>
+</svg>

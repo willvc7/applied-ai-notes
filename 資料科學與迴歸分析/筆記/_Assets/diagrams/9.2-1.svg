@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-note" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+  <rect width="680" height="290" fill="#ffffff" rx="8" />
+  <text x="115" y="30" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">① 放 k 個中心</text>
+  <rect x="15" y="45" width="200" height="190" fill="none" stroke="#cbd5e1" />
+  <circle cx="56.3" cy="82.5" r="4.5" fill="#94a3b8" />
+  <circle cx="63.9" cy="67.8" r="4.5" fill="#94a3b8" />
+  <circle cx="71.7" cy="102.9" r="4.5" fill="#94a3b8" />
+  <circle cx="32.1" cy="96.0" r="4.5" fill="#94a3b8" />
+  <circle cx="43.6" cy="107.1" r="4.5" fill="#94a3b8" />
+  <circle cx="31.1" cy="80.4" r="4.5" fill="#94a3b8" />
+  <circle cx="72.1" cy="113.5" r="4.5" fill="#94a3b8" />
+  <circle cx="31.1" cy="87.0" r="4.5" fill="#94a3b8" />
+  <circle cx="65.6" cy="85.3" r="4.5" fill="#94a3b8" />
+  <circle cx="192.0" cy="90.9" r="4.5" fill="#94a3b8" />
+  <circle cx="171.0" cy="93.2" r="4.5" fill="#94a3b8" />
+  <circle cx="188.9" cy="109.7" r="4.5" fill="#94a3b8" />
+  <circle cx="158.7" cy="82.8" r="4.5" fill="#94a3b8" />
+  <circle cx="193.6" cy="122.0" r="4.5" fill="#94a3b8" />
+  <circle cx="177.8" cy="128.2" r="4.5" fill="#94a3b8" />
+  <circle cx="170.9" cy="99.8" r="4.5" fill="#94a3b8" />
+  <circle cx="151.4" cy="97.2" r="4.5" fill="#94a3b8" />
+  <circle cx="188.3" cy="86.6" r="4.5" fill="#94a3b8" />
+  <circle cx="99.9" cy="189.9" r="4.5" fill="#94a3b8" />
+  <circle cx="113.8" cy="204.2" r="4.5" fill="#94a3b8" />
+  <circle cx="88.8" cy="167.8" r="4.5" fill="#94a3b8" />
+  <circle cx="109.9" cy="214.4" r="4.5" fill="#94a3b8" />
+  <circle cx="122.9" cy="198.5" r="4.5" fill="#94a3b8" />
+  <circle cx="104.6" cy="199.7" r="4.5" fill="#94a3b8" />
+  <circle cx="105.9" cy="208.1" r="4.5" fill="#94a3b8" />
+  <circle cx="96.5" cy="197.1" r="4.5" fill="#94a3b8" />
+  <circle cx="108.1" cy="203.7" r="4.5" fill="#94a3b8" />
+  <path d="M 68.0 133.0 L 82.0 147.0 M 68.0 147.0 L 82.0 133.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <path d="M 118.0 98.0 L 132.0 112.0 M 118.0 112.0 L 132.0 98.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <path d="M 148.0 158.0 L 162.0 172.0 M 148.0 172.0 L 162.0 158.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <text x="340" y="30" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">② 分派：離誰近就歸誰</text>
+  <polygon points="240.0,45.0 270.8,45.0 341.9,146.6 314.2,235.0 240.0,235.0" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.2" />
+  <polygon points="270.8,45.0 440.0,45.0 440.0,97.5 341.9,146.6" fill="#dcfce7" stroke="#94a3b8" stroke-width="1.2" />
+  <polygon points="440.0,97.5 440.0,235.0 314.2,235.0 341.9,146.6" fill="#ffedd5" stroke="#94a3b8" stroke-width="1.2" />
+  <rect x="240" y="45" width="200" height="190" fill="none" stroke="#cbd5e1" />
+  <circle cx="281.3" cy="82.5" r="4.5" fill="#2563eb" />
+  <circle cx="288.9" cy="67.8" r="4.5" fill="#16a34a" />
+  <circle cx="296.7" cy="102.9" r="4.5" fill="#2563eb" />
+  <circle cx="257.1" cy="96.0" r="4.5" fill="#2563eb" />
+  <circle cx="268.6" cy="107.1" r="4.5" fill="#2563eb" />
+  <circle cx="256.1" cy="80.4" r="4.5" fill="#2563eb" />
+  <circle cx="297.1" cy="113.5" r="4.5" fill="#2563eb" />
+  <circle cx="256.1" cy="87.0" r="4.5" fill="#2563eb" />
+  <circle cx="290.6" cy="85.3" r="4.5" fill="#2563eb" />
+  <circle cx="417.0" cy="90.9" r="4.5" fill="#16a34a" />
+  <circle cx="396.0" cy="93.2" r="4.5" fill="#16a34a" />
+  <circle cx="413.9" cy="109.7" r="4.5" fill="#16a34a" />
+  <circle cx="383.7" cy="82.8" r="4.5" fill="#16a34a" />
+  <circle cx="418.6" cy="122.0" r="4.5" fill="#ea580c" />
+  <circle cx="402.8" cy="128.2" r="4.5" fill="#ea580c" />
+  <circle cx="395.9" cy="99.8" r="4.5" fill="#16a34a" />
+  <circle cx="376.4" cy="97.2" r="4.5" fill="#16a34a" />
+  <circle cx="413.3" cy="86.6" r="4.5" fill="#16a34a" />
+  <circle cx="324.9" cy="189.9" r="4.5" fill="#2563eb" />
+  <circle cx="338.8" cy="204.2" r="4.5" fill="#ea580c" />
+  <circle cx="313.8" cy="167.8" r="4.5" fill="#2563eb" />
+  <circle cx="334.9" cy="214.4" r="4.5" fill="#ea580c" />
+  <circle cx="347.9" cy="198.5" r="4.5" fill="#ea580c" />
+  <circle cx="329.6" cy="199.7" r="4.5" fill="#ea580c" />
+  <circle cx="330.9" cy="208.1" r="4.5" fill="#ea580c" />
+  <circle cx="321.5" cy="197.1" r="4.5" fill="#2563eb" />
+  <circle cx="333.1" cy="203.7" r="4.5" fill="#ea580c" />
+  <path d="M 293.0 133.0 L 307.0 147.0 M 293.0 147.0 L 307.0 133.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <path d="M 343.0 98.0 L 357.0 112.0 M 343.0 112.0 L 357.0 98.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <path d="M 373.0 158.0 L 387.0 172.0 M 373.0 172.0 L 387.0 158.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <text x="565" y="30" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="bold">③ 重算中心</text>
+  <polygon points="465.0,45.0 495.8,45.0 566.9,146.6 539.2,235.0 465.0,235.0" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.2" />
+  <polygon points="495.8,45.0 665.0,45.0 665.0,97.5 566.9,146.6" fill="#dcfce7" stroke="#94a3b8" stroke-width="1.2" />
+  <polygon points="665.0,97.5 665.0,235.0 539.2,235.0 566.9,146.6" fill="#ffedd5" stroke="#94a3b8" stroke-width="1.2" />
+  <rect x="465" y="45" width="200" height="190" fill="none" stroke="#cbd5e1" />
+  <circle cx="506.3" cy="82.5" r="4.5" fill="#2563eb" />
+  <circle cx="513.9" cy="67.8" r="4.5" fill="#16a34a" />
+  <circle cx="521.7" cy="102.9" r="4.5" fill="#2563eb" />
+  <circle cx="482.1" cy="96.0" r="4.5" fill="#2563eb" />
+  <circle cx="493.6" cy="107.1" r="4.5" fill="#2563eb" />
+  <circle cx="481.1" cy="80.4" r="4.5" fill="#2563eb" />
+  <circle cx="522.1" cy="113.5" r="4.5" fill="#2563eb" />
+  <circle cx="481.1" cy="87.0" r="4.5" fill="#2563eb" />
+  <circle cx="515.6" cy="85.3" r="4.5" fill="#2563eb" />
+  <circle cx="642.0" cy="90.9" r="4.5" fill="#16a34a" />
+  <circle cx="621.0" cy="93.2" r="4.5" fill="#16a34a" />
+  <circle cx="638.9" cy="109.7" r="4.5" fill="#16a34a" />
+  <circle cx="608.7" cy="82.8" r="4.5" fill="#16a34a" />
+  <circle cx="643.6" cy="122.0" r="4.5" fill="#ea580c" />
+  <circle cx="627.8" cy="128.2" r="4.5" fill="#ea580c" />
+  <circle cx="620.9" cy="99.8" r="4.5" fill="#16a34a" />
+  <circle cx="601.4" cy="97.2" r="4.5" fill="#16a34a" />
+  <circle cx="638.3" cy="86.6" r="4.5" fill="#16a34a" />
+  <circle cx="549.9" cy="189.9" r="4.5" fill="#2563eb" />
+  <circle cx="563.8" cy="204.2" r="4.5" fill="#ea580c" />
+  <circle cx="538.8" cy="167.8" r="4.5" fill="#2563eb" />
+  <circle cx="559.9" cy="214.4" r="4.5" fill="#ea580c" />
+  <circle cx="572.9" cy="198.5" r="4.5" fill="#ea580c" />
+  <circle cx="554.6" cy="199.7" r="4.5" fill="#ea580c" />
+  <circle cx="555.9" cy="208.1" r="4.5" fill="#ea580c" />
+  <circle cx="546.5" cy="197.1" r="4.5" fill="#2563eb" />
+  <circle cx="558.1" cy="203.7" r="4.5" fill="#ea580c" />
+  <path d="M 519.0 134.0 L 531.0 146.0 M 519.0 146.0 L 531.0 134.0" stroke="#dc2626" stroke-width="3" stroke-linecap="round" opacity="0.3" />
+  <line x1="525.0" y1="140.0" x2="518.2" y2="128.5" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-note)" />
+  <path d="M 505.6 112.0 L 519.6 126.0 M 505.6 126.0 L 519.6 112.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <path d="M 569.0 99.0 L 581.0 111.0 M 569.0 111.0 L 581.0 99.0" stroke="#dc2626" stroke-width="3" stroke-linecap="round" opacity="0.3" />
+  <line x1="575.0" y1="105.0" x2="600.4" y2="95.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-note)" />
+  <path d="M 603.6 84.0 L 617.6 98.0 M 603.6 98.0 L 617.6 84.0" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <path d="M 599.0 159.0 L 611.0 171.0 M 599.0 171.0 L 611.0 159.0" stroke="#dc2626" stroke-width="3" stroke-linecap="round" opacity="0.3" />
+  <line x1="605.0" y1="165.0" x2="588.2" y2="178.1" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-note)" />
+  <path d="M 572.6 177.8 L 586.6 191.8 M 572.6 191.8 L 586.6 177.8" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+  <line x1="217.0" y1="140.0" x2="235.0" y2="140.0" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+  <line x1="442.0" y1="140.0" x2="460.0" y2="140.0" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+  <path d="M 565 240 L 565 262 L 340 262 L 340 243" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="325" y="267" font-size="14" fill="#334155" text-anchor="end">重複 ②③，直到中心不再移動</text>
+</svg>

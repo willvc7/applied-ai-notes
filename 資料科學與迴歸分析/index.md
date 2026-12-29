@@ -395,9 +395,9 @@ source:
 > - **生成模型**：$z_i\sim\text{Categorical}(\pi_1,\dots,\pi_k)$ 先抽群，$x_i\mid z_i=k\sim N(\mu_k,\Sigma_k)$ 再從該群抽點。
 > - **概似函數**：$p(x_i)=\sum_k\pi_k N(x_i\mid\mu_k,\Sigma_k)$，$L=\prod_i p(x_i)$；目標是最大化 $L$。
 > - **EM**：E 步算每筆樣本屬於每群的責任 $\gamma_{ik}$，M 步用責任加權重估 $\pi,\mu,\Sigma$，疊代到收斂；只保證局部最佳，要跑 `n_init`。
-> - **Covariance type**：full／tied／diag／spherical，參數由多到少；講義示範只有 full 貼得住斜橢圓。
+> - **Covariance type**：full／tied／diag／spherical，參數由多到少；只有 full 貼得住斜橢圓。
 > - **選 $k$**：BIC $=p\ln m-2\ln\hat L$、AIC $=2p-2\ln\hat L$，越小越好；likelihood 隨 $k$ 單調上升，不能單看它。
-> - **異常偵測**：`score_samples` 是 log 密度，低密度點可視為 anomaly（講義取 4% 百分位）。
+> - **異常偵測**：`score_samples` 是 log 密度，低密度點可視為 anomaly（取 4% 百分位）。
 > - **適用性**：只適合橢圓形群；半月形資料會用一堆小橢圓硬湊。
 > 
 > [[9.4.1 Gaussian mixtures（實作）]]
@@ -411,6 +411,6 @@ source:
 > [[10.3 分群應用（實作）]]
 > - **應用 1 圖像分割**：`img.reshape(-1, 3)` 把 427×640 圖片變成 273280 筆 RGB 樣本；`KMeans(n_clusters=2)` 後用 `cluster_centers_[labels_]` 重畫成兩色。
 > - **應用 2 特徵前處理**：`KMeans(n_clusters=40).fit_transform(x_train)` 把 64 維像素變成 40 維「到中心距離」，Logistic Regression 從 0.9533 升到 0.9689。
-> - **Pipeline ＋ GridSearchCV**：`kmeans__n_clusters` 調 20～100，選出 60（講義的舊版選 80），測試 0.9733。
-> - **應用 3 半監督式**：K-means 50 群，`argmin(x_dist, axis=0)` 找 50 個代表人工標籤，再用 `labels_ == i` 傳播給 1347 筆，測試 0.9222（講義的舊版 0.9311）。
-> - **最大陷阱**：`y_rep` 綁在群編號上，換版本會錯位；直接照抄講義陣列實測只有 0.0911。
+> - **Pipeline ＋ GridSearchCV**：`kmeans__n_clusters` 調 20～100，選出 60（老師用的舊版選 80），測試 0.9733。
+> - **應用 3 半監督式**：K-means 50 群，`argmin(x_dist, axis=0)` 找 50 個代表人工標籤，再用 `labels_ == i` 傳播給 1347 筆，測試 0.9222（老師用的舊版 0.9311）。
+> - **最大陷阱**：`y_rep` 綁在群編號上，換版本會錯位；直接照抄老師的陣列實測只有 0.0911。
