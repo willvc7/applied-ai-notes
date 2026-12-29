@@ -1,5 +1,5 @@
 ---
-import { COURSES, SITE } from '../data/courses.js'
+import { COURSES, SITE, weekLabel } from '../data/courses.js'
 import { BASE, courseHome, guides, navigation } from '../lib/notes.js'
 const { course, current, tab, outline } = Astro.props
 const groups = course ? navigation(course, tab) : []
@@ -38,7 +38,7 @@ const quick = course ? guides(course) : []
         <h2>{group.label}</h2>
         {group.weeks.map((w) => (
           <details open={w.notes.some((n) => n.number === current)}>
-            <summary><span>{w.week}</span>{w.title || `第 ${w.week} ${course.unit}`}</summary>
+            <summary><span>{w.week}</span>{w.title || weekLabel(course, w.week)}</summary>
             <ul>
               {w.notes.map((n) => (
                 <li>

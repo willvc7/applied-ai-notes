@@ -156,8 +156,6 @@ code { padding: 2px 6px; border-radius: 4px; background: var(--panel); font: 0.8
 .zoom { display: block; cursor: zoom-in; }
 .note p > img ~ em { color: var(--soft); font-size: 15px; font-style: normal; }
 .note p:has(> img) + p > em:only-child { color: var(--soft); font-size: 15px; font-style: normal; }
-/* 坑總整理的內容就是原文，不需要展開 */
-[data-page="pitfalls/concept"] .expand { display: none !important; }
 .note :is(.expand) { min-height: 32px; margin-left: 12px; padding: 0 12px; border: 1px solid var(--line-strong); background: none; color: var(--text); font-size: 14px; font-weight: 500; vertical-align: middle; }
 
 .formula { margin: 12px 0; padding: 6px 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }

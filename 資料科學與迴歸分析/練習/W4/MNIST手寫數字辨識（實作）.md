@@ -50,18 +50,41 @@ data = pd.read_csv('mnist.csv')
 
 ```python
 x = np.array(data)[:, :784]
-x.shape   # (1000, 784)
+x.shape
+```
 
-x[0]      # 前 100 多個 0（上緣背景），中段出現 3,18,126,255…（筆畫）
+```text
+(1000, 784)
+```
+
+```python
+x[0]
+```
+
+```text
+array([  0,   0,   0, ...,   3,  18,  18,  18, 126, 136, 175,  26, 166, 255,
+       247, 127,   0, ...,   0,   0,   0])
 ```
 
 ```python
 y = np.array(data)[:, 784].astype(int)
-y           # [5,0,4,1,9,2,1,3,...]（第 0 筆是 5）
-np.bincount(y)  # [97,116,99,93,105,92,94,117,87,100]
+y
+```
+
+```text
+array([5, 0, 4, 1, 9, 2, 1, 3, ..., 0, 3, 6])
+```
+
+```python
+np.bincount(y)
+```
+
+```text
+array([ 97, 116,  99,  93, 105,  92,  94, 117,  87, 100])
 ```
 
 > [!note]- 逐行講解
+> - `x[0]`：前 100 多個都是 0（上緣背景），中段才出現筆畫的數值；輸出只留頭尾和中段。
 > - `[:, :784]` 取前 784 欄像素，`[:, 784]` 取最後一欄標籤。
 > - `bincount`：計算一維陣列中每個非負整數出現的次數（即頻數統計），若某類只剩個位數，後面 `score` 會失真；本資料 87–117 算均衡，可直接用 Accuracy。
 
@@ -89,9 +112,15 @@ plt.show()
 ```python
 x_small = x / 255.0
 
-print(f"min: {x.min()} → {x_small.min()}")    # 0 → 0.0
-print(f"max: {x.max()} → {x_small.max()}")    # 255 → 1.0
-print(f"mean: {x.mean()} → {x_small.mean()}") # 32.70 → 0.128
+print(f"min: {x.min()} → {x_small.min()}")
+print(f"max: {x.max()} → {x_small.max()}")
+print(f"mean: {x.mean()} → {x_small.mean()}")
+```
+
+```text
+min: 0 → 0.0
+max: 255 → 1.0
+mean: 32.700934948979594 → 0.1282389605842337
 ```
 
 > [!tip]- 前處理選擇：為何只除 255 而不用 `StandardScaler`？ 
@@ -148,8 +177,8 @@ for a in alpha_values:
 
   print(f"alpha={a:<8g} Train={soft_reg.score(X_train, y_train):.4f} CV={cv:.4f}")
 
-print("Intercept (b):", soft_reg.intercept_.shape)  # (10,)
-print("Coef (w):", soft_reg.coef_.shape)            # (10, 784)
+print("Intercept (b):", soft_reg.intercept_.shape)
+print("Coef (w):", soft_reg.coef_.shape)
 ```
 
 ```text
@@ -268,8 +297,8 @@ poly_reg = LogisticRegression(
 
 poly_reg.fit(P_train, y_train)
 
-print("Intercept (b):", poly_reg.intercept_.shape)  # (10,)
-print("Coef (w):", poly_reg.coef_.shape)            # (10, 308504)
+print("Intercept (b):", poly_reg.intercept_.shape)
+print("Coef (w):", poly_reg.coef_.shape)
 print('CV   :', cross_val_score(poly_reg, P_train, y_train, cv=5).mean())
 print('Train:', poly_reg.score(P_train, y_train))
 ```

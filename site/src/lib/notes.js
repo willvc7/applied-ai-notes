@@ -77,20 +77,12 @@ function readPractices(course) {
   })
 }
 
-// 速查頁：技能表是一篇筆記；坑總整理由各篇實作裡標題以「坑」開頭的提示框自動彙整；
-// 圖像記憶總覽由各篇觀念裡的 [!memory] 卡片自動彙整
+// 速查頁：技能表是一篇筆記；圖像記憶總覽由各篇觀念裡的 [!memory] 卡片自動彙整
 function readGuides(course, units) {
-  const parts = ['# 實作坑總整理']
-  for (const [group, weeks] of course.groups) {
-    const found = units.filter((u) => u.code && !u.parent && weeks[u.week]).map((u) => pitfallsOf(u.code)).filter(Boolean)
-    if (found.length) parts.push(`## ${group}`, ...found)
-  }
-  const body = parts.join('\n\n')
   const cards = cardsOf(course, units)
   const skills = path.join(notesDir(course), '入手技能速查表.md')
   return [
     fs.existsSync(skills) && { number: 'skills', title: '入手技能速查表', concept: readFile(skills), guide: true },
-    parts.length > 1 && { number: 'pitfalls', title: '實作坑總整理', concept: { name: '實作坑總整理', body, description: '各篇實作筆記裡的坑，自動彙整在這裡；點標題可以回到原文。', headings: readHeadings(body) }, guide: true },
     cards.includes('[!memory]') && { number: 'memory', title: '圖像記憶總覽', concept: { name: '圖像記憶總覽', body: cards, description: '一個概念一張圖，自動彙整自各篇觀念筆記；先看圖回想，再讀文字核對。', headings: readHeadings(cards) }, guide: true },
   ]
 }
@@ -103,30 +95,6 @@ function cardsOf(course, units) {
     if (found.length) parts.push(`## ${group}`, ...found)
   }
   return parts.join('\n\n')
-}
-
-function pitfallsOf(note) {
-  const found = []
-  let heading = ''
-  let fence = false
-  let box = null
-  for (const line of note.body.split('\n')) {
-    if (box && line.startsWith('>')) { box.lines.push(line); continue }
-    box = null
-    if (/^```/.test(line)) fence = !fence
-    if (fence) continue
-    const title = line.match(/^#{1,6}\s+(.+?)\s*$/)?.[1]
-    if (title) heading = title
-    if (/^>\s?\[!\w+\][-+]?\s*坑/.test(line)) found.push(box = { heading, lines: [line] })
-  }
-  if (!found.length) return ''
-  // 同一篇裡的連結（[[#標題]]）離開原文後，要補上筆記名稱
-  const boxes = found.map(({ heading: at, lines }) => [
-    ...lines,
-    ...(at.includes('坑') ? [] : ['>', `> 出處：[[${note.name}#${at}|${at}]]`]),
-  ].join('\n').replaceAll('[[#', `[[${note.name}#`))
-  const section = found.find((f) => f.heading.includes('坑'))?.heading
-  return [`### [[${note.name}${section ? `#${section}` : ''}|${note.name.replace(/（實作）$/, '')}]]`, ...boxes].join('\n\n')
 }
 
 // 還沒寫題目的測驗檔先不顯示
@@ -272,8 +240,8 @@ export function weekSummaries(course) {
   }))
 }
 
-// 坑總整理和圖像記憶總覽是各篇的副本，不重複列入
-export const searchPages = () => COURSES.flatMap(units).filter((u) => !['pitfalls', 'memory'].includes(u.number)).flatMap((u) => ['concept', 'code'].filter((t) => u[t]).map((t) => ({
+// 圖像記憶總覽是各篇的副本，不重複列入
+export const searchPages = () => COURSES.flatMap(units).filter((u) => u.number !== 'memory').flatMap((u) => ['concept', 'code'].filter((t) => u[t]).map((t) => ({
   title: u.title,
   course: COURSES.length > 1 ? u.course.title : undefined,
   label: u.practice ? '課堂練習' : u.guide ? '速查' : TABS.find(([id]) => id === t)[1],
