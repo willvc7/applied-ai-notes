@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 285" width="480" height="285" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="480" height="285" fill="#ffffff" rx="8" />
+  <defs><clipPath id="ca"><circle r="40" cx="-24" cy="0" /></clipPath><mask id="mb" maskUnits="userSpaceOnUse" x="-70" y="-45" width="140" height="90"><rect x="-70" y="-45" width="140" height="90" fill="#fff" /><circle r="40" cx="24" cy="0" fill="#000" /></mask><mask id="ma" maskUnits="userSpaceOnUse" x="-70" y="-45" width="140" height="90"><rect x="-70" y="-45" width="140" height="90" fill="#fff" /><circle r="40" cx="-24" cy="0" fill="#000" /></mask></defs>
+  <g transform="translate(120 60)">
+  <circle r="40" cx="-24" cy="0" fill="#93c5fd" />
+  <circle r="40" cx="24" cy="0" fill="#93c5fd" />
+  <circle r="40" cx="-24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <circle r="40" cx="24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <text x="-42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">A</text>
+  <text x="42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">B</text>
+  <text x="0" y="66" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">聯集 A | B</text>
+  </g>
+  <g transform="translate(360 60)">
+  <circle r="40" cx="24" cy="0" fill="#93c5fd" clip-path="url(#ca)" />
+  <circle r="40" cx="-24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <circle r="40" cx="24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <text x="-42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">A</text>
+  <text x="42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">B</text>
+  <text x="0" y="66" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">交集 A &amp; B</text>
+  </g>
+  <g transform="translate(120 200)">
+  <circle r="40" cx="-24" cy="0" fill="#93c5fd" mask="url(#mb)" />
+  <circle r="40" cx="-24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <circle r="40" cx="24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <text x="-42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">A</text>
+  <text x="42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">B</text>
+  <text x="0" y="66" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">差集 A − B</text>
+  </g>
+  <g transform="translate(360 200)">
+  <circle r="40" cx="-24" cy="0" fill="#93c5fd" mask="url(#mb)" />
+  <circle r="40" cx="24" cy="0" fill="#93c5fd" mask="url(#ma)" />
+  <circle r="40" cx="-24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <circle r="40" cx="24" cy="0" fill="none" stroke="#2563eb" stroke-width="2" />
+  <text x="-42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">A</text>
+  <text x="42" y="6" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">B</text>
+  <text x="0" y="66" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">對稱差集 A ^ B</text>
+  </g>
+</svg>

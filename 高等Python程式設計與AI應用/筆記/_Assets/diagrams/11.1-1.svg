@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="480" height="330" fill="#ffffff" rx="8" />
+  <rect x="15" y="15" width="450" height="300" fill="#dbeafe" stroke="#2563eb" stroke-width="2" rx="8" />
+  <text x="30" y="40" font-size="16" fill="#1e293b" font-weight="bold">myinner（來自 @mydeco1）</text>
+  <text x="30" y="65" font-size="16" fill="#1e293b">① 印出一行 #</text>
+  <rect x="40" y="78" width="365" height="194" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8" />
+  <text x="55" y="103" font-size="16" fill="#1e293b" font-weight="bold">inner1（來自 @mydeco2）</text>
+  <text x="55" y="128" font-size="16" fill="#1e293b">② 印出一行 @</text>
+  <rect x="65" y="141" width="315" height="84" fill="#ffedd5" stroke="#ea580c" stroke-width="2" rx="8" />
+  <text x="80" y="171" font-size="16" fill="#1e293b" font-weight="bold">原本的 myprint</text>
+  <text x="80" y="201" font-size="16" fill="#1e293b">③ 印出兩行訊息</text>
+  <text x="55" y="254" font-size="16" fill="#1e293b">④ 印出一行 @</text>
+  <text x="30" y="300" font-size="16" fill="#1e293b">⑤ 印出一行 #</text>
+  <line x1="435" y1="60" x2="435" y2="294" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+</svg>

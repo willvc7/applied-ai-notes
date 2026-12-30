@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 345" width="480" height="345" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="480" height="345" fill="#ffffff" rx="8" />
+  <text x="20" y="30" font-size="16" fill="#1e293b" text-anchor="start" font-weight="bold">淺複製：b = a.copy()</text>
+  <text x="30" y="76" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">a</text>
+  <rect x="50" y="50" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="75.0" y="76" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="100" y="50" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="125.0" y="76" font-size="16" fill="#1e293b" text-anchor="middle"></text>
+  <circle cx="125" cy="70" r="4" fill="#334155" />
+  <line x1="125" y1="70" x2="292" y2="94" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+  <text x="30" y="136" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">b</text>
+  <rect x="50" y="110" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="75.0" y="136" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="100" y="110" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="125.0" y="136" font-size="16" fill="#1e293b" text-anchor="middle"></text>
+  <circle cx="125" cy="130" r="4" fill="#334155" />
+  <line x1="125" y1="130" x2="292" y2="106" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+  <rect x="300" y="80" width="50" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="325.0" y="106" font-size="16" fill="#1e293b" text-anchor="middle">3</text>
+  <rect x="350" y="80" width="50" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="375.0" y="106" font-size="16" fill="#1e293b" text-anchor="middle">5</text>
+  <text x="350" y="142" font-size="16" fill="#1e293b" text-anchor="middle">共用同一個</text>
+  <text x="20" y="210" font-size="16" fill="#1e293b" text-anchor="start" font-weight="bold">深複製：b = copy.deepcopy(a)</text>
+  <text x="30" y="256" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">a</text>
+  <rect x="50" y="230" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="75.0" y="256" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="100" y="230" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="125.0" y="256" font-size="16" fill="#1e293b" text-anchor="middle"></text>
+  <circle cx="125" cy="250" r="4" fill="#334155" />
+  <line x1="125" y1="250" x2="292" y2="250" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+  <rect x="300" y="230" width="50" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="325.0" y="256" font-size="16" fill="#1e293b" text-anchor="middle">3</text>
+  <rect x="350" y="230" width="50" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="375.0" y="256" font-size="16" fill="#1e293b" text-anchor="middle">5</text>
+  <text x="30" y="316" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">b</text>
+  <rect x="50" y="290" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="75.0" y="316" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="100" y="290" width="50" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="125.0" y="316" font-size="16" fill="#1e293b" text-anchor="middle"></text>
+  <circle cx="125" cy="310" r="4" fill="#334155" />
+  <line x1="125" y1="310" x2="292" y2="310" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+  <rect x="300" y="290" width="50" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="325.0" y="316" font-size="16" fill="#1e293b" text-anchor="middle">3</text>
+  <rect x="350" y="290" width="50" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="375.0" y="316" font-size="16" fill="#1e293b" text-anchor="middle">5</text>
+</svg>

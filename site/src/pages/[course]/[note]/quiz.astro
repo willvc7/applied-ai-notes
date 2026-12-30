@@ -9,8 +9,9 @@ const { note } = Astro.params
 const course = findCourse(Astro.params.course)
 const unit = units(course).find((u) => u.number === note)
 const questions = loadQuiz(course, unit.quiz)
+const kind = questions.every((q) => q.output) ? '讀程式寫輸出' : '概念填空'
 ---
-<Unit course={course} number={note} tab="quiz" description={`${unit.title}的概念填空測驗，共 ${questions.length} 題，附重點說明。`}>
+<Unit course={course} number={note} tab="quiz" description={`${unit.title}的${kind}測驗，共 ${questions.length} 題，附重點說明。`}>
   <button slot="action" type="button" id="all">全部對答案</button>
       <ol class="quiz">
         {questions.map((question, q) => {
@@ -26,6 +27,13 @@ const questions = loadQuiz(course, unit.quiz)
                   return <span class="blank"><input type="text" autocomplete="off" aria-label={`第 ${q + 1} 題第 ${blank} 格`} /><span class="answer" hidden>{t.answer}</span></span>
                 })}
               </p>
+              {question.code && <Fragment set:html={question.code} />}
+              {question.output && (
+                <div class="trace">
+                  <textarea rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="寫出輸出結果" aria-label={`第 ${q + 1} 題的輸出結果`}></textarea>
+                  <div class="trace-answer" hidden><span>正確輸出</span><pre tabindex="0">{question.output}</pre></div>
+                </div>
+              )}
               {question.points.map((point) => (
                 <p class="point" hidden>
                   {point.extra && <span class="tag">延伸</span>}
@@ -44,6 +52,7 @@ const questions = loadQuiz(course, unit.quiz)
   const blanks = [...document.querySelectorAll<HTMLElement>('.blank')]
   const inputs = blanks.map((blank) => blank.querySelector('input')!)
   const points = document.querySelectorAll<HTMLElement>('.point')
+  const traces = document.querySelectorAll<HTMLElement>('.trace')
   const all = document.querySelector<HTMLButtonElement>('#all')!
   let open = false
 
@@ -52,6 +61,12 @@ const questions = loadQuiz(course, unit.quiz)
     all.textContent = open ? '收起答案' : '全部對答案'
     all.classList.toggle('quiet', open)
     points.forEach((point) => (point.hidden = !open))
+    traces.forEach((trace) => {
+      const own = trace.querySelector('textarea')!
+      trace.querySelector<HTMLElement>('.trace-answer')!.hidden = !open
+      own.readOnly = open
+      own.hidden = open && !own.value.trim()
+    })
     blanks.forEach((blank, i) => {
       blank.querySelector<HTMLElement>('.answer')!.hidden = !open
       inputs[i].readOnly = open

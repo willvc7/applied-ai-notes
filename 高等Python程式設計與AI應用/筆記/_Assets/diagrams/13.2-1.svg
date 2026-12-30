@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 292" width="480" height="292" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="480" height="292" fill="#ffffff" rx="8" />
+  <text x="230" y="30" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">columns（欄標籤）</text>
+  <rect x="100" y="44" width="62" height="34" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="131" y="67" font-size="16" fill="#1e293b" text-anchor="middle">ball</text>
+  <rect x="166" y="44" width="62" height="34" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="197" y="67" font-size="16" fill="#1e293b" text-anchor="middle">pen</text>
+  <rect x="232" y="44" width="62" height="34" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="263" y="67" font-size="16" fill="#1e293b" text-anchor="middle">pencil</text>
+  <rect x="298" y="44" width="62" height="34" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="329" y="67" font-size="16" fill="#1e293b" text-anchor="middle">paper</text>
+  <rect x="20" y="86" width="72" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="56" y="110" font-size="16" fill="#1e293b" text-anchor="middle">red</text>
+  <rect x="100" y="86" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="131" y="110" font-size="16" fill="#1e293b" text-anchor="middle">0</text>
+  <rect x="166" y="86" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="197" y="110" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="232" y="86" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="263" y="110" font-size="16" fill="#1e293b" text-anchor="middle">2</text>
+  <rect x="298" y="86" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="329" y="110" font-size="16" fill="#1e293b" text-anchor="middle">3</text>
+  <rect x="20" y="126" width="72" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="56" y="150" font-size="16" fill="#1e293b" text-anchor="middle">green</text>
+  <rect x="100" y="126" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="131" y="150" font-size="16" fill="#1e293b" text-anchor="middle">4</text>
+  <rect x="166" y="126" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="197" y="150" font-size="16" fill="#1e293b" text-anchor="middle">5</text>
+  <rect x="232" y="126" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="263" y="150" font-size="16" fill="#1e293b" text-anchor="middle">6</text>
+  <rect x="298" y="126" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="329" y="150" font-size="16" fill="#1e293b" text-anchor="middle">7</text>
+  <rect x="20" y="166" width="72" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="56" y="190" font-size="16" fill="#1e293b" text-anchor="middle">blue</text>
+  <rect x="100" y="166" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="131" y="190" font-size="16" fill="#1e293b" text-anchor="middle">8</text>
+  <rect x="166" y="166" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="197" y="190" font-size="16" fill="#1e293b" text-anchor="middle">9</text>
+  <rect x="232" y="166" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="263" y="190" font-size="16" fill="#1e293b" text-anchor="middle">10</text>
+  <rect x="298" y="166" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="329" y="190" font-size="16" fill="#1e293b" text-anchor="middle">11</text>
+  <rect x="20" y="206" width="72" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="56" y="230" font-size="16" fill="#1e293b" text-anchor="middle">cyan</text>
+  <rect x="100" y="206" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="131" y="230" font-size="16" fill="#1e293b" text-anchor="middle">12</text>
+  <rect x="166" y="206" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="197" y="230" font-size="16" fill="#1e293b" text-anchor="middle">13</text>
+  <rect x="232" y="206" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="263" y="230" font-size="16" fill="#1e293b" text-anchor="middle">14</text>
+  <rect x="298" y="206" width="62" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="329" y="230" font-size="16" fill="#1e293b" text-anchor="middle">15</text>
+  <rect x="162" y="40" width="70" height="210" fill="none" stroke="#dc2626" stroke-width="3" rx="6" />
+  <text x="197" y="275" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">frame['pen'] 是一個 Series</text>
+  <text x="20" y="68" font-size="16" fill="#1e293b" text-anchor="start" font-weight="bold">index</text>
+  <text x="376" y="158" font-size="16" fill="#1e293b" text-anchor="start" font-weight="bold">values</text>
+  <text x="376" y="180" font-size="16" fill="#1e293b" text-anchor="start">（資料）</text>
+</svg>

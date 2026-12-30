@@ -223,6 +223,12 @@ function codeBlock(node) {
   ])
 }
 
+// 測驗題目裡的程式碼：只上色，不加複製按鈕
+export function codeHtml(source, lang) {
+  const { children } = highlighter.codeToHast(source, { lang, theme: 'site' }).children[0]
+  return unified().use(rehypeStringify).stringify({ type: 'root', children: [el('div', { className: ['code'] }, [el('pre', { tabIndex: 0 }, children)])] })
+}
+
 // > [!type]± 標題 → 提示框；有 ± 的可以收合
 function callout(node) {
   const first = node.children.find((c) => !isBlank(c))

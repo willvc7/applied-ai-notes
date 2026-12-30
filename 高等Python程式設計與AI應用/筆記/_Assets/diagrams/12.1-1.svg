@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" width="480" height="190" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="480" height="190" fill="#ffffff" rx="8" />
+  <text x="75" y="32" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="bold">陣列（3 列 2 欄）</text>
+  <rect x="35" y="50" width="40" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="55" y="76" font-size="16" fill="#1e293b" text-anchor="middle">0</text>
+  <rect x="75" y="50" width="40" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="95" y="76" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="35" y="90" width="40" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="55" y="116" font-size="16" fill="#1e293b" text-anchor="middle">2</text>
+  <rect x="75" y="90" width="40" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="95" y="116" font-size="16" fill="#1e293b" text-anchor="middle">3</text>
+  <rect x="35" y="130" width="40" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="55" y="156" font-size="16" fill="#1e293b" text-anchor="middle">4</text>
+  <rect x="75" y="130" width="40" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="95" y="156" font-size="16" fill="#1e293b" text-anchor="middle">5</text>
+  <text x="200" y="32" font-size="16" fill="#1e293b" text-anchor="start" font-weight="bold">C 順序（預設）：一列接一列</text>
+  <rect x="200" y="46" width="40" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="220" y="72" font-size="16" fill="#1e293b" text-anchor="middle">0</text>
+  <rect x="240" y="46" width="40" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="260" y="72" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="280" y="46" width="40" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="300" y="72" font-size="16" fill="#1e293b" text-anchor="middle">2</text>
+  <rect x="320" y="46" width="40" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="340" y="72" font-size="16" fill="#1e293b" text-anchor="middle">3</text>
+  <rect x="360" y="46" width="40" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="380" y="72" font-size="16" fill="#1e293b" text-anchor="middle">4</text>
+  <rect x="400" y="46" width="40" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="420" y="72" font-size="16" fill="#1e293b" text-anchor="middle">5</text>
+  <text x="200" y="122" font-size="16" fill="#1e293b" text-anchor="start" font-weight="bold">F 順序：一欄接一欄</text>
+  <rect x="200" y="136" width="40" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="220" y="162" font-size="16" fill="#1e293b" text-anchor="middle">0</text>
+  <rect x="240" y="136" width="40" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="260" y="162" font-size="16" fill="#1e293b" text-anchor="middle">2</text>
+  <rect x="280" y="136" width="40" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="300" y="162" font-size="16" fill="#1e293b" text-anchor="middle">4</text>
+  <rect x="320" y="136" width="40" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="340" y="162" font-size="16" fill="#1e293b" text-anchor="middle">1</text>
+  <rect x="360" y="136" width="40" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+  <text x="380" y="162" font-size="16" fill="#1e293b" text-anchor="middle">3</text>
+  <rect x="400" y="136" width="40" height="40" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+  <text x="420" y="162" font-size="16" fill="#1e293b" text-anchor="middle">5</text>
+</svg>
