@@ -4,8 +4,17 @@ import { about, warn } from './warn.js'
 import { headingKey } from './markdown.js'
 import { href, units } from './notes.js'
 
-// 筆記以這個版本為準；已經夠新時不會重裝
-const PACKAGES = '"scikit-learn>=1.10"'
+// 用到 scikit-learn 的筆記以這個版本為準；已經夠新時不會重裝
+const SKLEARN = '# 需要 scikit-learn 1.10 以上\n%pip install -q "scikit-learn>=1.10"'
+// 圖上要顯示中文的筆記，先在 Colab 裝好字型；其他環境會略過
+const COLAB_FONT = `# Colab 沒有中文字型，先安裝；其他環境會略過
+import logging
+import sys
+if 'google.colab' in sys.modules:
+    !apt-get -qq install fonts-noto-cjk
+    from matplotlib import font_manager
+    font_manager.fontManager.addfont('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
+    logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)  # 不顯示找不到字型的警告`
 // 沒有寫 import 就用到時，自動補上
 const ALIASES = { np: 'import numpy as np', plt: 'import matplotlib.pyplot as plt', pd: 'import pandas as pd' }
 
@@ -111,6 +120,7 @@ export function notebook(unit, site) {
   const code = (text) => ({ cell_type: 'code', execution_count: null, metadata: {}, outputs: [], source: lines(text) })
   const lines = (text) => text.split(/(?<=\n)/)
   const imports = missingImports(items)
+  const uses = (pattern) => items.some((i) => i.code && pattern.test(i.code))
   const intro = [
     `# ${note.name}`,
     `說明、輸出與圖表解釋：[${SITE}](${page(unit)})${note.video ? `　課程影片：[YouTube](${note.video})` : ''}`,
@@ -119,7 +129,8 @@ export function notebook(unit, site) {
   return {
     cells: [
       markdown(intro),
-      code(`# 需要 scikit-learn 1.10 以上\n%pip install -q ${PACKAGES}`),
+      ...(uses(/^\s*(?:from|import) sklearn\b/m) ? [code(SKLEARN)] : []),
+      ...(uses(/Noto Sans CJK/) ? [code(COLAB_FONT)] : []),
       ...(imports.length ? [code(imports.join('\n'))] : []),
       ...items.map((item) => item.code
         ? code(item.code)

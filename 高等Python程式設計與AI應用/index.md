@@ -1,6 +1,7 @@
 ---
 title: Home
 id: python-ai
+order: 1
 unit: Lecture
 description: 從 Python 基礎語法、類別與物件導向，到 NumPy、pandas 與資料視覺化。
 tags:

@@ -1,6 +1,7 @@
 ---
 title: Home
 id: data-science
+order: 2
 description: 從線性迴歸到 Gaussian Mixtures：觀念、scikit-learn 實作與概念填空測驗。
 tags:
   - 資料科學與迴歸分析
