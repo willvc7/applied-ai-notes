@@ -295,5 +295,5 @@ export function loadNote(course, number, tab) {
   // 大綱：小節不多時列到第三層
   const sections = note.headings.filter((h) => h.depth === 2 || h.depth === 3)
   const main = sections.filter((h) => h.depth === 2)
-  return { ...page, note, outline: (unit.guide || sections.length <= 14 ? sections : main).map((h) => ({ ...h, html: labelHtml(h.label) })) }
+  return { ...page, note, outline: (unit.guide || sections.length <= 15 ? sections : main).map((h) => ({ ...h, html: labelHtml(h.label) })) }
 }

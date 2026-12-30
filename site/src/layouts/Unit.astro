@@ -11,9 +11,7 @@ const label = kind || TABS.find(([id]) => id === tab)[1]
   <Fragment slot="head">
     <slot name="action" />
     {kind ? <span class="kind">{kind}</span> : <nav class="tabs" aria-label="筆記分頁">
-      {TABS.map(([id, name]) => unit[id]
-        ? <a href={href(unit, id)} aria-current={id === tab ? 'page' : undefined}>{name}</a>
-        : <span aria-disabled="true" title={`這篇沒有${name}`}>{name}</span>)}
+      {TABS.filter(([id]) => unit[id]).map(([id, name]) => <a href={href(unit, id)} aria-current={id === tab ? 'page' : undefined}>{name}</a>)}
     </nav>}
   </Fragment>
   <slot />
